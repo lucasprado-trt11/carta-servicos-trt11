@@ -246,15 +246,17 @@
         var t = temaPorId[sv.tema];
         ol.appendChild(el("li", { class: "destaque", "data-cor": t.cor }, [
           el("a", { href: "#/servico/" + sv.id }, [
-            el("span", { class: "destaque__icone", "aria-hidden": "true", text: t.icone }),
             el("span", { class: "destaque__corpo" }, [
+              el("span", { class: "destaque__tema", text: t.nome }),
               el("span", { class: "destaque__titulo", text: sv.titulo }),
               el("span", { class: "destaque__texto", text: primeiraFrase(sv.campos.o_que_e || "") })
             ])
           ])
         ]));
       });
-      var nota = dest.medido && dest.periodo ? "Período: " + dest.periodo + (dest.fonte ? ". Fonte: " + dest.fonte + "." : "") : "";
+      var nota = dest.medido
+        ? (dest.periodo ? "Período: " + dest.periodo + (dest.fonte ? ". Fonte: " + dest.fonte + "." : "") : "")
+        : "Seleção provisória: o ranking real aparece quando houver dados de acesso.";
       main.appendChild(el("section", { class: "secao", "aria-labelledby": "h-dest" }, [
         el("div", { class: "container" }, [
           el("h2", { id: "h-dest", text: dest.titulo }),
@@ -267,7 +269,6 @@
     var temas = el("ul", { class: "temas" });
     D.temas.forEach(function (t) {
       temas.appendChild(el("li", { class: "tema", "data-cor": t.cor }, [el("a", { href: "#/tema/" + t.id }, [
-        el("span", { class: "tema__icone", "aria-hidden": "true", text: t.icone }),
         el("span", { class: "tema__nome", text: t.nome }),
         el("span", { class: "tema__desc", text: t.descricao }),
         el("span", { class: "tema__qtd", text: t.servicos.length + (t.servicos.length === 1 ? " serviço" : " serviços") })

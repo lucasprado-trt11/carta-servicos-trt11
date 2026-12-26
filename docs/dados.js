@@ -167,7 +167,7 @@ window.CARTA = {
   }
  ],
  "destaques": {
-  "titulo": "Em destaque",
+  "titulo": "Serviços mais acessados",
   "medido": false,
   "periodo": "",
   "fonte": "Seleção editorial. Ainda sem dados de acesso: rode importar_acessos.py para trocar por números reais.",

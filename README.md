@@ -80,9 +80,9 @@ git add -A && git commit -m "Atualiza a Carta" && git push   # o Pages republica
 
 **Atalhos, assuntos e "Mais acessados"**
 - Atalhos (uma linha, com emoji), assuntos (emoji e cor azul/verde/amarelo) e palavras-chave: no topo de `build_site.py`.
-- O bloco da página inicial lê `data/mais_acessados.json`. Sem números de acesso ele aparece como **"Em destaque"**
-  (seleção editorial, na ordem do arquivo). Com números, passa a **"Mais acessados"**, ordenado, com período e fonte.
-  Nenhum número é inventado.
+- O bloco da página inicial lê `data/mais_acessados.json`. O título é sempre **"Serviços mais acessados"**. Sem números
+  de acesso, o site mostra a seleção editorial (na ordem do arquivo) com o aviso "Seleção provisória". Com números, ordena
+  por acessos e mostra período e fonte. Nenhum número é inventado.
 - Para atualizar com dados reais, exporte um CSV de qualquer estatística (página + acessos) e rode:
   ```bash
   python3 importar_acessos.py exportacao.csv --periodo "jan a mar/2027" --fonte "GoatCounter"
