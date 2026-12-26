@@ -192,10 +192,14 @@
   }
 
   /* emoji decorativo: leitores de tela ignoram, o nome ao lado já diz tudo */
+  function iconeTema(t) {
+    var url = "url(img/icones/" + t.id + ".png)";
+    return el("span", { class: "icone-tema", "aria-hidden": "true", style: "-webkit-mask-image:" + url + ";mask-image:" + url });
+  }
   function emoji(e) { return el("span", { class: "emoji", "aria-hidden": "true", text: e }); }
 
   function etiquetaTema(t) {
-    return el("span", { class: "etiqueta", "data-cor": t.cor }, [emoji(t.icone), t.nome]);
+    return el("span", { class: "etiqueta", "data-cor": t.cor }, [iconeTema(t), t.nome]);
   }
 
   function cartao(s, mostrarTema) {
@@ -269,13 +273,14 @@
     var temas = el("ul", { class: "temas" });
     D.temas.forEach(function (t) {
       temas.appendChild(el("li", { class: "tema", "data-cor": t.cor }, [el("a", { href: "#/tema/" + t.id }, [
+        iconeTema(t),
         el("span", { class: "tema__nome", text: t.nome }),
         el("span", { class: "tema__desc", text: t.descricao }),
         el("span", { class: "tema__qtd", text: t.servicos.length + (t.servicos.length === 1 ? " serviço" : " serviços") })
       ])]));
     });
     main.appendChild(el("section", { class: "secao", "aria-labelledby": "h-temas", style: "padding-top:0" }, [
-      el("div", { class: "container" }, [el("h2", { id: "h-temas", text: "Serviços por assunto" }), temas])
+      el("div", { class: "container" }, [el("h2", { id: "h-temas", text: "Navegue por categoria" }), temas])
     ]));
 
     var todos = el("ul", { class: "todos" });
@@ -327,7 +332,7 @@
     main.appendChild(el("div", { class: "container" }, [
       migalhas([["#/", "Início"]], t.nome),
       el("section", { class: "secao", style: "padding-top:1rem" }, [
-        el("h1", { class: "titulo-secao", id: "h-tema", tabindex: "-1" }, [emoji(t.icone), t.nome]),
+        el("h1", { class: "titulo-secao", id: "h-tema", tabindex: "-1" }, [iconeTema(t), t.nome]),
         el("p", { text: t.descricao }),
         lista(servicos, false)
       ])

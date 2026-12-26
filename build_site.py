@@ -33,21 +33,21 @@ CAMPOS = [
 ]
 
 TEMAS = [
-    # (id, nome, descrição, emoji, cor [azul|verde|amarelo], serviços)
-    ("atendimento", "Falar com o tribunal", "Atendimento por vídeo, em Libras, plantão e suporte.", "💬", "azul",
+    # (id, nome, descrição, cor [azul|verde|amarelo], serviços); ícone em docs/img/icones/<id>.png
+    ("atendimento", "Falar com o tribunal", "Atendimento por vídeo, em Libras, plantão e suporte.", "azul",
      ["balcao-virtual-csc", "balcao-visual", "plantao-judiciario-csc", "atendimento-ao-usuario-do-pje"]),
-    ("pje", "PJe e sistemas", "Entrar no PJe, cadastro de advogados e avisos de instabilidade.", "💻", "verde",
+    ("pje", "PJe e sistemas", "Entrar no PJe, cadastro de advogados e avisos de instabilidade.", "verde",
      ["acessar-o-pje-csc", "cadastrar-advogados-as",
       "consultar-quando-o-sistema-pje-ficou-indisponivel-fora-do-ar"]),
-    ("consultas", "Consultar datas e pautas", "Audiências marcadas, sessões de julgamento e sustentação oral.", "📅", "amarelo",
+    ("consultas", "Consultar datas e pautas", "Audiências marcadas, sessões de julgamento e sustentação oral.", "amarelo",
      ["consultar-as-audiencias-agendadas-1-grau", "consultar-os-julgamentos-agendados",
       "solicitar-inscricao-para-sustentacao-oral"]),
-    ("acordo", "Resolver o conflito por acordo", "Conciliação e mediação, antes ou durante o processo.", "🤝", "verde",
+    ("acordo", "Resolver o conflito por acordo", "Conciliação e mediação, antes ou durante o processo.", "verde",
      ["conciliacao-csc", "mediacao-pre-processual-csc", "mediacao-pre-processual-coletiva-csc"]),
-    ("participacao", "Pedir informação e opinar", "Ouvidoria, Lei de Acesso à Informação e Corregedoria.", "📣", "azul",
+    ("participacao", "Pedir informação e opinar", "Ouvidoria, Lei de Acesso à Informação e Corregedoria.", "azul",
      ["registrar-manifestacao-na-ouvidoria", "pedir-acesso-a-informacao",
       "peticionar-na-corregedoria-regional"]),
-    ("cadastros", "Cadastros e credenciamentos", "Para peritos, tradutores, intérpretes e leiloeiros.", "📝", "amarelo",
+    ("cadastros", "Cadastros e credenciamentos", "Para peritos, tradutores, intérpretes e leiloeiros.", "amarelo",
      ["cadastrar-peritos-as-tradutores-as-e-interpretes",
       "solicitar-credenciamento-como-leiloeiro-ou-leiloeira"]),
 ]
@@ -127,7 +127,7 @@ def main():
     simples = json.loads((RAIZ / "data" / "simplificado.json").read_text(encoding="utf-8"))
     assert set(simples) == ids, f"simplificado.json não bate com os serviços: {set(simples) ^ ids}"
     tema_de = {}
-    for tid, _, _, _, _, membros in TEMAS:
+    for tid, _, _, _, membros in TEMAS:
         for m in membros:
             assert m in ids, f"serviço inexistente no tema {tid}: {m}"
             tema_de[m] = tid
@@ -146,8 +146,8 @@ def main():
             "publicado_em_pagina": meta["publicado_em_pagina"],
         },
         "campos": [{"id": c, "pergunta": p} for c, p in CAMPOS],
-        "temas": [{"id": i, "nome": n, "descricao": d, "icone": e, "cor": c, "servicos": m}
-                  for i, n, d, e, c, m in TEMAS],
+        "temas": [{"id": i, "nome": n, "descricao": d, "cor": c, "servicos": m}
+                  for i, n, d, c, m in TEMAS],
         "atalhos": [{"id": i, "icone": e, "texto": t} for i, e, t in ATALHOS],
         "destaques": carregar_destaques(ids),
         "servicos": [],

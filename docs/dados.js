@@ -65,7 +65,6 @@ window.CARTA = {
    "id": "atendimento",
    "nome": "Falar com o tribunal",
    "descricao": "Atendimento por vídeo, em Libras, plantão e suporte.",
-   "icone": "💬",
    "cor": "azul",
    "servicos": [
     "balcao-virtual-csc",
@@ -78,7 +77,6 @@ window.CARTA = {
    "id": "pje",
    "nome": "PJe e sistemas",
    "descricao": "Entrar no PJe, cadastro de advogados e avisos de instabilidade.",
-   "icone": "💻",
    "cor": "verde",
    "servicos": [
     "acessar-o-pje-csc",
@@ -90,7 +88,6 @@ window.CARTA = {
    "id": "consultas",
    "nome": "Consultar datas e pautas",
    "descricao": "Audiências marcadas, sessões de julgamento e sustentação oral.",
-   "icone": "📅",
    "cor": "amarelo",
    "servicos": [
     "consultar-as-audiencias-agendadas-1-grau",
@@ -102,7 +99,6 @@ window.CARTA = {
    "id": "acordo",
    "nome": "Resolver o conflito por acordo",
    "descricao": "Conciliação e mediação, antes ou durante o processo.",
-   "icone": "🤝",
    "cor": "verde",
    "servicos": [
     "conciliacao-csc",
@@ -114,7 +110,6 @@ window.CARTA = {
    "id": "participacao",
    "nome": "Pedir informação e opinar",
    "descricao": "Ouvidoria, Lei de Acesso à Informação e Corregedoria.",
-   "icone": "📣",
    "cor": "azul",
    "servicos": [
     "registrar-manifestacao-na-ouvidoria",
@@ -126,7 +121,6 @@ window.CARTA = {
    "id": "cadastros",
    "nome": "Cadastros e credenciamentos",
    "descricao": "Para peritos, tradutores, intérpretes e leiloeiros.",
-   "icone": "📝",
    "cor": "amarelo",
    "servicos": [
     "cadastrar-peritos-as-tradutores-as-e-interpretes",
