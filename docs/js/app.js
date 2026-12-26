@@ -191,9 +191,16 @@
     return form;
   }
 
+  /* emoji decorativo: leitores de tela ignoram, o nome ao lado já diz tudo */
+  function emoji(e) { return el("span", { class: "emoji", "aria-hidden": "true", text: e }); }
+
+  function etiquetaTema(t) {
+    return el("span", { class: "etiqueta", "data-cor": t.cor }, [emoji(t.icone), t.nome]);
+  }
+
   function cartao(s, mostrarTema) {
     var li = el("li", { class: "cartao" });
-    if (mostrarTema && temaPorId[s.tema]) li.appendChild(el("p", { class: "cartao__tema", text: temaPorId[s.tema].nome }));
+    if (mostrarTema && temaPorId[s.tema]) li.appendChild(el("p", { class: "cartao__tema" }, [etiquetaTema(temaPorId[s.tema])]));
     li.appendChild(el("h3", { class: "cartao__titulo" }, [el("a", { href: "#/servico/" + s.id, text: s.titulo })]));
     if (s.campos.o_que_e) li.appendChild(el("p", { class: "cartao__texto", text: primeiraFrase(s.campos.o_que_e) }));
     if (s.campos.unidade_responsavel) li.appendChild(el("p", { class: "cartao__meta", text: "Quem responde: " + encurta(primeiraFrase(s.campos.unidade_responsavel).replace(/\.$/, ""), 90) }));
@@ -216,7 +223,9 @@
     main.replaceChildren();
 
     var atalhos = el("ul");
-    D.atalhos.forEach(function (a) { atalhos.appendChild(el("li", null, [el("a", { href: "#/servico/" + a.id, text: a.texto })])); });
+    D.atalhos.forEach(function (a) {
+      atalhos.appendChild(el("li", null, [el("a", { href: "#/servico/" + a.id }, [emoji(a.icone), a.texto])]));
+    });
 
     main.appendChild(el("section", { class: "inicio", "aria-labelledby": "h-inicio" }, [
       el("div", { class: "container" }, [
@@ -227,15 +236,44 @@
       ])
     ]));
 
+    /* mais acessados (ou em destaque, enquanto não há dados de acesso) */
+    var dest = D.destaques;
+    if (dest && dest.ids.length) {
+      var ol = el("ol", { class: "destaques" });
+      dest.ids.forEach(function (id) {
+        var sv = porId[id];
+        if (!sv) return;
+        var t = temaPorId[sv.tema];
+        ol.appendChild(el("li", { class: "destaque", "data-cor": t.cor }, [
+          el("a", { href: "#/servico/" + sv.id }, [
+            el("span", { class: "destaque__icone", "aria-hidden": "true", text: t.icone }),
+            el("span", { class: "destaque__corpo" }, [
+              el("span", { class: "destaque__titulo", text: sv.titulo }),
+              el("span", { class: "destaque__texto", text: primeiraFrase(sv.campos.o_que_e || "") })
+            ])
+          ])
+        ]));
+      });
+      var nota = dest.medido && dest.periodo ? "Período: " + dest.periodo + (dest.fonte ? ". Fonte: " + dest.fonte + "." : "") : "";
+      main.appendChild(el("section", { class: "secao", "aria-labelledby": "h-dest" }, [
+        el("div", { class: "container" }, [
+          el("h2", { id: "h-dest", text: dest.titulo }),
+          ol,
+          nota ? el("p", { class: "nota", text: nota }) : null
+        ])
+      ]));
+    }
+
     var temas = el("ul", { class: "temas" });
     D.temas.forEach(function (t) {
-      temas.appendChild(el("li", { class: "tema" }, [el("a", { href: "#/tema/" + t.id }, [
+      temas.appendChild(el("li", { class: "tema", "data-cor": t.cor }, [el("a", { href: "#/tema/" + t.id }, [
+        el("span", { class: "tema__icone", "aria-hidden": "true", text: t.icone }),
         el("span", { class: "tema__nome", text: t.nome }),
         el("span", { class: "tema__desc", text: t.descricao }),
         el("span", { class: "tema__qtd", text: t.servicos.length + (t.servicos.length === 1 ? " serviço" : " serviços") })
       ])]));
     });
-    main.appendChild(el("section", { class: "secao", "aria-labelledby": "h-temas" }, [
+    main.appendChild(el("section", { class: "secao", "aria-labelledby": "h-temas", style: "padding-top:0" }, [
       el("div", { class: "container" }, [el("h2", { id: "h-temas", text: "Serviços por assunto" }), temas])
     ]));
 
@@ -288,7 +326,7 @@
     main.appendChild(el("div", { class: "container" }, [
       migalhas([["#/", "Início"]], t.nome),
       el("section", { class: "secao", style: "padding-top:1rem" }, [
-        el("h1", { class: "titulo-secao", id: "h-tema", tabindex: "-1", text: t.nome }),
+        el("h1", { class: "titulo-secao", id: "h-tema", tabindex: "-1" }, [emoji(t.icone), t.nome]),
         el("p", { text: t.descricao }),
         lista(servicos, false)
       ])
@@ -316,7 +354,7 @@
     linha("Prazo", c.prazo_maximo);
     linha("Quem responde", c.unidade_responsavel);
 
-    var resumo = el("section", { class: "resumo", "aria-labelledby": "h-resumo" }, [el("h2", { id: "h-resumo", text: "Em resumo" }), dl]);
+    var resumo = el("section", { class: "resumo", "data-cor": tema.cor, "aria-labelledby": "h-resumo" }, [el("h2", { id: "h-resumo", text: "Em resumo" }), dl]);
     var url = c.link_servico ? urlUnica(c.link_servico) : null;
     if (url) {
       var btn = el("a", { class: "botao", href: url, target: "_blank", rel: "noopener" }, ["Acessar o serviço"]);
@@ -354,6 +392,7 @@
 
     main.appendChild(el("div", { class: "container" }, [
       migalhas([["#/", "Início"], ["#/tema/" + tema.id, tema.nome]], s.titulo),
+      el("p", { class: "servico__tema" }, [etiquetaTema(tema)]),
       el("h1", { class: "servico__titulo", id: "h-servico", tabindex: "-1", text: s.titulo }),
       resumo,
       el("div", { class: "layout-servico" }, [indiceNav, conteudo])
@@ -387,6 +426,30 @@
     return m ? m[3] + "/" + m[2] + "/" + m[1] : (iso || "data não informada");
   }
 
+  /* ---------- contagem de acessos (opcional) ----------
+     Desligada por padrão. Para ligar, preencha "contador" em docs/config.js com o código do seu
+     GoatCounter (ex.: "cartatrt11" para cartatrt11.goatcounter.com). Não usa cookies e não envia o
+     que a pessoa digitou na busca: só o caminho da página (/, /servico/<código>, /tema/<código>). */
+  var CFG = window.CARTA_CONFIG || {};
+  var contadorPronto = false;
+  var filaContagem = [];
+  function enviaContagem(c) { window.goatcounter.count({ path: c.path, title: c.title }); }
+  if (CFG.contador) {
+    var sc = document.createElement("script");
+    sc.async = true;
+    sc.src = "https://gc.zgo.at/count.js";
+    sc.setAttribute("data-goatcounter", "https://" + CFG.contador + ".goatcounter.com/count");
+    sc.setAttribute("data-goatcounter-settings", JSON.stringify({ no_onload: true }));
+    sc.onload = function () { contadorPronto = true; filaContagem.forEach(enviaContagem); filaContagem = []; };
+    document.head.appendChild(sc);
+  }
+  function contar(rota) {
+    if (!CFG.contador) return;
+    var m = rota.match(/^\/(servico|tema)\/([^/]+)/);
+    var item = { path: m ? "/" + m[1] + "/" + m[2] : rota.indexOf("/busca/") === 0 ? "/busca" : "/", title: document.title };
+    if (contadorPronto) enviaContagem(item); else filaContagem.push(item);
+  }
+
   /* ---------- roteador ---------- */
   function rotear() {
     var h;
@@ -397,6 +460,7 @@
     else if ((m = h.match(/^\/busca\/(.+)$/))) telaBusca(m[1]);
     else telaInicio();
 
+    contar(h);
     window.scrollTo(0, 0);
     if (!primeiraRota) {
       var h1 = main.querySelector("h1");

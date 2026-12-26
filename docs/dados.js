@@ -65,6 +65,8 @@ window.CARTA = {
    "id": "atendimento",
    "nome": "Falar com o tribunal",
    "descricao": "Atendimento por vídeo, em Libras, plantão e suporte.",
+   "icone": "💬",
+   "cor": "azul",
    "servicos": [
     "balcao-virtual-csc",
     "balcao-visual",
@@ -76,6 +78,8 @@ window.CARTA = {
    "id": "pje",
    "nome": "PJe e sistemas",
    "descricao": "Entrar no PJe, cadastro de advogados e avisos de instabilidade.",
+   "icone": "💻",
+   "cor": "verde",
    "servicos": [
     "acessar-o-pje-csc",
     "cadastrar-advogados-as",
@@ -86,6 +90,8 @@ window.CARTA = {
    "id": "consultas",
    "nome": "Consultar datas e pautas",
    "descricao": "Audiências marcadas, sessões de julgamento e sustentação oral.",
+   "icone": "📅",
+   "cor": "amarelo",
    "servicos": [
     "consultar-as-audiencias-agendadas-1-grau",
     "consultar-os-julgamentos-agendados",
@@ -96,6 +102,8 @@ window.CARTA = {
    "id": "acordo",
    "nome": "Resolver o conflito por acordo",
    "descricao": "Conciliação e mediação, antes ou durante o processo.",
+   "icone": "🤝",
+   "cor": "verde",
    "servicos": [
     "conciliacao-csc",
     "mediacao-pre-processual-csc",
@@ -106,6 +114,8 @@ window.CARTA = {
    "id": "participacao",
    "nome": "Pedir informação e opinar",
    "descricao": "Ouvidoria, Lei de Acesso à Informação e Corregedoria.",
+   "icone": "📣",
+   "cor": "azul",
    "servicos": [
     "registrar-manifestacao-na-ouvidoria",
     "pedir-acesso-a-informacao",
@@ -116,6 +126,8 @@ window.CARTA = {
    "id": "cadastros",
    "nome": "Cadastros e credenciamentos",
    "descricao": "Para peritos, tradutores, intérpretes e leiloeiros.",
+   "icone": "📝",
+   "cor": "amarelo",
    "servicos": [
     "cadastrar-peritos-as-tradutores-as-e-interpretes",
     "solicitar-credenciamento-como-leiloeiro-ou-leiloeira"
@@ -125,29 +137,49 @@ window.CARTA = {
  "atalhos": [
   {
    "id": "registrar-manifestacao-na-ouvidoria",
-   "texto": "Falar com a Ouvidoria"
+   "icone": "📣",
+   "texto": "Ouvidoria"
   },
   {
    "id": "consultar-as-audiencias-agendadas-1-grau",
-   "texto": "Ver audiências marcadas"
+   "icone": "📅",
+   "texto": "Audiências"
   },
   {
    "id": "consultar-os-julgamentos-agendados",
-   "texto": "Ver a pauta de julgamentos"
+   "icone": "⚖️",
+   "texto": "Julgamentos"
   },
   {
    "id": "acessar-o-pje-csc",
+   "icone": "💻",
    "texto": "Entrar no PJe"
   },
   {
    "id": "balcao-virtual-csc",
+   "icone": "🎥",
    "texto": "Atendimento por vídeo"
   },
   {
    "id": "conciliacao-csc",
-   "texto": "Tentar um acordo"
+   "icone": "🤝",
+   "texto": "Acordo"
   }
  ],
+ "destaques": {
+  "titulo": "Em destaque",
+  "medido": false,
+  "periodo": "",
+  "fonte": "Seleção editorial. Ainda sem dados de acesso: rode importar_acessos.py para trocar por números reais.",
+  "ids": [
+   "registrar-manifestacao-na-ouvidoria",
+   "consultar-as-audiencias-agendadas-1-grau",
+   "acessar-o-pje-csc",
+   "consultar-os-julgamentos-agendados",
+   "balcao-virtual-csc",
+   "pedir-acesso-a-informacao"
+  ]
+ },
  "servicos": [
   {
    "id": "acessar-o-pje-csc",

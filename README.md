@@ -78,6 +78,20 @@ git add -A && git commit -m "Atualiza a Carta" && git push   # o Pages republica
 - Visual: `docs/css/estilo.css`. Comportamento: `docs/js/app.js`. Estrutura: `docs/index.html`.
 - O texto dos serviços **não é reescrito**: aparece como está na Carta oficial, organizado por pergunta.
 
+**Atalhos, assuntos e "Mais acessados"**
+- Atalhos (uma linha, com emoji), assuntos (emoji e cor azul/verde/amarelo) e palavras-chave: no topo de `build_site.py`.
+- O bloco da página inicial lê `data/mais_acessados.json`. Sem números de acesso ele aparece como **"Em destaque"**
+  (seleção editorial, na ordem do arquivo). Com números, passa a **"Mais acessados"**, ordenado, com período e fonte.
+  Nenhum número é inventado.
+- Para atualizar com dados reais, exporte um CSV de qualquer estatística (página + acessos) e rode:
+  ```bash
+  python3 importar_acessos.py exportacao.csv --periodo "jan a mar/2027" --fonte "GoatCounter"
+  python3 build_site.py && git add -A && git commit -m "Atualiza mais acessados" && git push
+  ```
+- Contagem automática (opcional, desligada): crie uma conta gratuita em goatcounter.com e escreva o código do site em
+  `docs/config.js` (`contador`). Conta só o caminho da página, sem cookies e sem o texto das buscas.
+  Depois, exporte o CSV no painel do GoatCounter e use o comando acima. A ligação com o GoatCounter ainda não foi testada.
+
 **Incorporar no Google Sites:** Inserir > Incorporar > Por URL, colar o endereço do site, tamanho "Página inteira".
 Teste local: `cd docs && python3 -m http.server 8000`.
 

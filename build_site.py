@@ -33,20 +33,21 @@ CAMPOS = [
 ]
 
 TEMAS = [
-    ("atendimento", "Falar com o tribunal", "Atendimento por vídeo, em Libras, plantão e suporte.",
+    # (id, nome, descrição, emoji, cor [azul|verde|amarelo], serviços)
+    ("atendimento", "Falar com o tribunal", "Atendimento por vídeo, em Libras, plantão e suporte.", "💬", "azul",
      ["balcao-virtual-csc", "balcao-visual", "plantao-judiciario-csc", "atendimento-ao-usuario-do-pje"]),
-    ("pje", "PJe e sistemas", "Entrar no PJe, cadastro de advogados e avisos de instabilidade.",
+    ("pje", "PJe e sistemas", "Entrar no PJe, cadastro de advogados e avisos de instabilidade.", "💻", "verde",
      ["acessar-o-pje-csc", "cadastrar-advogados-as",
       "consultar-quando-o-sistema-pje-ficou-indisponivel-fora-do-ar"]),
-    ("consultas", "Consultar datas e pautas", "Audiências marcadas, sessões de julgamento e sustentação oral.",
+    ("consultas", "Consultar datas e pautas", "Audiências marcadas, sessões de julgamento e sustentação oral.", "📅", "amarelo",
      ["consultar-as-audiencias-agendadas-1-grau", "consultar-os-julgamentos-agendados",
       "solicitar-inscricao-para-sustentacao-oral"]),
-    ("acordo", "Resolver o conflito por acordo", "Conciliação e mediação, antes ou durante o processo.",
+    ("acordo", "Resolver o conflito por acordo", "Conciliação e mediação, antes ou durante o processo.", "🤝", "verde",
      ["conciliacao-csc", "mediacao-pre-processual-csc", "mediacao-pre-processual-coletiva-csc"]),
-    ("participacao", "Pedir informação e opinar", "Ouvidoria, Lei de Acesso à Informação e Corregedoria.",
+    ("participacao", "Pedir informação e opinar", "Ouvidoria, Lei de Acesso à Informação e Corregedoria.", "📣", "azul",
      ["registrar-manifestacao-na-ouvidoria", "pedir-acesso-a-informacao",
       "peticionar-na-corregedoria-regional"]),
-    ("cadastros", "Cadastros e credenciamentos", "Para peritos, tradutores, intérpretes e leiloeiros.",
+    ("cadastros", "Cadastros e credenciamentos", "Para peritos, tradutores, intérpretes e leiloeiros.", "📝", "amarelo",
      ["cadastrar-peritos-as-tradutores-as-e-interpretes",
       "solicitar-credenciamento-como-leiloeiro-ou-leiloeira"]),
 ]
@@ -73,15 +74,39 @@ PALAVRAS = {
     "mediacao-pre-processual-coletiva-csc": "sindicato empresa greve conflito coletivo acordo coletivo",
 }
 
-# Atalhos da página inicial (id do serviço, texto do atalho).
+# Atalhos da página inicial: ficam numa linha só, então use rótulos curtos.
+# (id do serviço, emoji, rótulo)
 ATALHOS = [
-    ("registrar-manifestacao-na-ouvidoria", "Falar com a Ouvidoria"),
-    ("consultar-as-audiencias-agendadas-1-grau", "Ver audiências marcadas"),
-    ("consultar-os-julgamentos-agendados", "Ver a pauta de julgamentos"),
-    ("acessar-o-pje-csc", "Entrar no PJe"),
-    ("balcao-virtual-csc", "Atendimento por vídeo"),
-    ("conciliacao-csc", "Tentar um acordo"),
+    ("registrar-manifestacao-na-ouvidoria", "📣", "Ouvidoria"),
+    ("consultar-as-audiencias-agendadas-1-grau", "📅", "Audiências"),
+    ("consultar-os-julgamentos-agendados", "⚖️", "Julgamentos"),
+    ("acessar-o-pje-csc", "💻", "Entrar no PJe"),
+    ("balcao-virtual-csc", "🎥", "Atendimento por vídeo"),
+    ("conciliacao-csc", "🤝", "Acordo"),
 ]
+
+DESTAQUES_ARQUIVO = RAIZ / "data" / "mais_acessados.json"
+DESTAQUES_MAX = 6
+
+
+def carregar_destaques(ids):
+    """Lê data/mais_acessados.json. Com número de acessos, o bloco se chama "Mais acessados"
+    e é ordenado por acessos. Sem números, é uma seleção editorial e se chama "Em destaque"."""
+    dados = json.loads(DESTAQUES_ARQUIVO.read_text(encoding="utf-8"))
+    itens = dados.get("itens", [])
+    for it in itens:
+        assert it["id"] in ids, f"mais_acessados.json: serviço inexistente {it['id']}"
+    com_numero = bool(itens) and all(isinstance(it.get("acessos"), (int, float)) for it in itens)
+    if com_numero:
+        itens = sorted(itens, key=lambda x: -x["acessos"])
+    itens = itens[:DESTAQUES_MAX]
+    return {
+        "titulo": "Mais acessados" if com_numero else "Em destaque",
+        "medido": com_numero,
+        "periodo": dados.get("periodo") or "",
+        "fonte": dados.get("fonte") or "",
+        "ids": [it["id"] for it in itens],
+    }
 
 
 def limpar(texto: str) -> str:
@@ -100,7 +125,7 @@ def main():
 
     ids = {s["id"] for s in servicos}
     tema_de = {}
-    for tid, _, _, membros in TEMAS:
+    for tid, _, _, _, _, membros in TEMAS:
         for m in membros:
             assert m in ids, f"serviço inexistente no tema {tid}: {m}"
             tema_de[m] = tid
@@ -108,7 +133,7 @@ def main():
     assert not faltam, f"serviços sem tema: {faltam}"
     for k in PALAVRAS:
         assert k in ids, k
-    for k, _ in ATALHOS:
+    for k, _, _ in ATALHOS:
         assert k in ids, k
 
     saida = {
@@ -119,8 +144,10 @@ def main():
             "publicado_em_pagina": meta["publicado_em_pagina"],
         },
         "campos": [{"id": c, "pergunta": p} for c, p in CAMPOS],
-        "temas": [{"id": i, "nome": n, "descricao": d, "servicos": m} for i, n, d, m in TEMAS],
-        "atalhos": [{"id": i, "texto": t} for i, t in ATALHOS],
+        "temas": [{"id": i, "nome": n, "descricao": d, "icone": e, "cor": c, "servicos": m}
+                  for i, n, d, e, c, m in TEMAS],
+        "atalhos": [{"id": i, "icone": e, "texto": t} for i, e, t in ATALHOS],
+        "destaques": carregar_destaques(ids),
         "servicos": [],
     }
     for s in servicos:

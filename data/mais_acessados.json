@@ -1,0 +1,24 @@
+{
+  "periodo": "",
+  "fonte": "Seleção editorial. Ainda sem dados de acesso: rode importar_acessos.py para trocar por números reais.",
+  "itens": [
+    {
+      "id": "registrar-manifestacao-na-ouvidoria"
+    },
+    {
+      "id": "consultar-as-audiencias-agendadas-1-grau"
+    },
+    {
+      "id": "acessar-o-pje-csc"
+    },
+    {
+      "id": "consultar-os-julgamentos-agendados"
+    },
+    {
+      "id": "balcao-virtual-csc"
+    },
+    {
+      "id": "pedir-acesso-a-informacao"
+    }
+  ]
+}
