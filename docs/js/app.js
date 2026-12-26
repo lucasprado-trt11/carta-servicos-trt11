@@ -158,15 +158,30 @@
   }
 
   /* ---------- peças de tela ---------- */
+  function icone(caminho) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("d", caminho);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "2.2");
+    path.setAttribute("stroke-linecap", "round");
+    svg.appendChild(path);
+    return svg;
+  }
+
   function formBusca(valor, id) {
     var input = el("input", { type: "search", id: id, name: "q", autocomplete: "off", placeholder: "Ex.: audiência, ouvidoria, acessar o PJe", enterkeyhint: "search" });
     input.value = valor || "";
+    var enviar = el("button", { type: "submit", class: "busca__enviar", "aria-label": "Buscar" });
+    enviar.appendChild(icone("M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"));
     var form = el("form", { class: "busca", role: "search", "aria-label": "Buscar serviço" }, [
-      el("div", { class: "busca__grupo" }, [
-        el("label", { for: id, text: "Busque pelo nome do serviço ou pelo que você quer fazer" }),
-        input
-      ]),
-      el("div", { class: "busca__acoes" }, [el("button", { type: "submit", class: "botao", text: "Buscar" })])
+      el("label", { for: id, class: "so-leitor", text: "Busque pelo nome do serviço ou pelo que você quer fazer" }),
+      el("div", { class: "busca__campo" }, [input, enviar])
     ]);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -178,12 +193,14 @@
 
   function cartao(s, mostrarTema) {
     var li = el("li", { class: "cartao" });
-    if (mostrarTema && temaPorId[s.tema]) li.appendChild(el("span", { class: "etiqueta", text: temaPorId[s.tema].nome }));
+    if (mostrarTema && temaPorId[s.tema]) li.appendChild(el("p", { class: "cartao__tema", text: temaPorId[s.tema].nome }));
     li.appendChild(el("h3", { class: "cartao__titulo" }, [el("a", { href: "#/servico/" + s.id, text: s.titulo })]));
     if (s.campos.o_que_e) li.appendChild(el("p", { class: "cartao__texto", text: primeiraFrase(s.campos.o_que_e) }));
-    if (s.campos.unidade_responsavel) li.appendChild(el("p", { class: "cartao__meta", text: "Quem responde: " + primeiraFrase(s.campos.unidade_responsavel).replace(/\.$/, "") }));
+    if (s.campos.unidade_responsavel) li.appendChild(el("p", { class: "cartao__meta", text: "Quem responde: " + encurta(primeiraFrase(s.campos.unidade_responsavel).replace(/\.$/, ""), 90) }));
     return li;
   }
+
+  function encurta(t, n) { return t.length > n ? t.slice(0, n).replace(/[\s;,]+\S*$/, "") + "…" : t; }
 
   function lista(servicos, mostrarTema) {
     var ul = el("ul", { class: "lista" });
@@ -198,16 +215,15 @@
     titulo("Início");
     main.replaceChildren();
 
-    var atalhos = el("ul", { "aria-labelledby": "t-atalhos" });
+    var atalhos = el("ul");
     D.atalhos.forEach(function (a) { atalhos.appendChild(el("li", null, [el("a", { href: "#/servico/" + a.id, text: a.texto })])); });
 
-    main.appendChild(el("section", { class: "heroi", "aria-labelledby": "h-inicio" }, [
+    main.appendChild(el("section", { class: "inicio", "aria-labelledby": "h-inicio" }, [
       el("div", { class: "container" }, [
-        el("p", { class: "heroi__etiqueta", text: "Justiça do Trabalho · Amazonas e Roraima" }),
+        el("p", { class: "inicio__etiqueta", text: "Justiça do Trabalho · Amazonas e Roraima" }),
         el("h1", { id: "h-inicio", tabindex: "-1", text: "O que você procura?" }),
-        el("p", { class: "heroi__texto", text: "Busque um serviço do Tribunal Regional do Trabalho da 11ª Região. Veja como pedir, quanto tempo leva e quem responde." }),
         formBusca("", "q-inicio"),
-        el("div", { class: "atalhos" }, [el("p", { class: "atalhos__titulo", id: "t-atalhos", text: "Atalhos" }), atalhos])
+        el("nav", { class: "atalhos", "aria-label": "Atalhos" }, [atalhos])
       ])
     ]));
 
@@ -223,8 +239,10 @@
       el("div", { class: "container" }, [el("h2", { id: "h-temas", text: "Serviços por assunto" }), temas])
     ]));
 
+    var todos = el("ul", { class: "todos" });
+    D.servicos.forEach(function (sv) { todos.appendChild(el("li", null, [el("a", { href: "#/servico/" + sv.id, text: sv.titulo })])); });
     main.appendChild(el("section", { class: "secao", "aria-labelledby": "h-todos", style: "padding-top:0" }, [
-      el("div", { class: "container" }, [el("h2", { id: "h-todos", text: "Todos os serviços (" + D.servicos.length + ")" }), lista(D.servicos, true)])
+      el("div", { class: "container" }, [el("h2", { id: "h-todos", text: "Todos os serviços (" + D.servicos.length + ")" }), todos])
     ]));
   }
 
@@ -239,9 +257,8 @@
       : "Não encontramos nenhum serviço para “" + q + "”.";
 
     var corpo = el("div", { class: "container" }, [
-      el("h1", { class: "titulo-secao", id: "h-busca", tabindex: "-1", text: "Resultado da busca" }),
+      el("h1", { class: "so-leitor", id: "h-busca", tabindex: "-1", text: "Resultado da busca" }),
       formBusca(q, "q-busca"),
-      el("div", { style: "height:1.25rem" }),
       info
     ]);
     if (achados.length) {
@@ -252,7 +269,7 @@
         el("p", null, [el("a", { href: "#/", text: "Ver todos os serviços e assuntos" })])
       ]));
     }
-    main.appendChild(el("section", { class: "secao" }, [corpo]));
+    main.appendChild(el("section", { class: "pagina-busca" }, [corpo]));
   }
 
   function migalhas(caminho, atual) {

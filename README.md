@@ -83,4 +83,4 @@ Teste local: `cd docs && python3 -m http.server 8000`.
 
 **Acessibilidade:** link "Ir para o conteúdo", marcos (header/main/footer), foco visível, navegação por teclado,
 aumento de letra, alto contraste, links que abrem em outra aba avisam leitores de tela, `prefers-reduced-motion`.
-Falta: VLibras (tradutor de Libras do gov.br) e teste com leitor de tela e com pessoas do público.
+Inclui o widget VLibras (tradutor de Libras do gov.br, carregado de vlibras.gov.br). Falta: teste com leitor de tela e com pessoas do público.
