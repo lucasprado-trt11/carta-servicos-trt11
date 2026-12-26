@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 50" width="260" height="50">
+  <!-- Proporção do manual (seção 4.3): cada retângulo mede 2x de largura por x de altura. Não alterar. -->
+  <rect x="0" y="0" width="100" height="50" fill="#007B5F"/>
+  <rect x="160" y="0" width="100" height="50" fill="#FFCD00"/>
+</svg>
