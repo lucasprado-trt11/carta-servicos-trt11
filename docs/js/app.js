@@ -127,7 +127,7 @@
   function fichas(s) { // pedaços normalizados do serviço, por peso
     return {
       forte: norm(s.titulo + " " + s.palavras),
-      medio: norm(s.campos.o_que_e || ""),
+      medio: norm((s.simples.paraQueServe || "") + " " + (s.simples.resumoCurto || "") + " " + (s.campos.o_que_e || "")),
       fraco: norm(Object.keys(s.campos).map(function (k) { return s.campos[k]; }).join(" "))
     };
   }
@@ -202,8 +202,8 @@
     var li = el("li", { class: "cartao" });
     if (mostrarTema && temaPorId[s.tema]) li.appendChild(el("p", { class: "cartao__tema" }, [etiquetaTema(temaPorId[s.tema])]));
     li.appendChild(el("h3", { class: "cartao__titulo" }, [el("a", { href: "#/servico/" + s.id, text: s.titulo })]));
-    if (s.campos.o_que_e) li.appendChild(el("p", { class: "cartao__texto", text: primeiraFrase(s.campos.o_que_e) }));
-    if (s.campos.unidade_responsavel) li.appendChild(el("p", { class: "cartao__meta", text: "Quem responde: " + encurta(primeiraFrase(s.campos.unidade_responsavel).replace(/\.$/, ""), 90) }));
+    li.appendChild(el("p", { class: "cartao__texto", text: s.simples.resumoCurto }));
+    li.appendChild(el("p", { class: "cartao__meta", text: "Quanto tempo leva: " + s.simples.tempoCurto + "  ·  Quem responde: " + s.simples.quemRespondeCurto }));
     return li;
   }
 
@@ -249,7 +249,7 @@
             el("span", { class: "destaque__corpo" }, [
               el("span", { class: "destaque__tema", text: t.nome }),
               el("span", { class: "destaque__titulo", text: sv.titulo }),
-              el("span", { class: "destaque__texto", text: primeiraFrase(sv.campos.o_que_e || "") })
+              el("span", { class: "destaque__texto", text: sv.simples.resumoCurto })
             ])
           ])
         ]));
@@ -334,83 +334,158 @@
     ]));
   }
 
+  /* ---------- página do serviço (linguagem simples) ---------- */
+  function soDigitos(t) { return String(t).replace(/\D/g, ""); }
+
+  function hrefCanal(c) {
+    if (c.tipo === "telefone") { var d = soDigitos(c.valor); return "tel:" + (d.indexOf("0800") === 0 ? d : "+55" + d); }
+    if (c.tipo === "whatsapp") return "https://wa.me/55" + soDigitos(c.valor);
+    if (c.tipo === "email") return "mailto:" + c.valor;
+    if (c.tipo === "link" || c.tipo === "video") return c.valor;
+    return null;
+  }
+  var ROTULO_ACAO = { telefone: "Ligar", whatsapp: "Chamar no WhatsApp", email: "Escrever e-mail", link: "Abrir", video: "Entrar na sala" };
+
+  function cartaoCanal(c) {
+    var href = hrefCanal(c);
+    var externo = c.tipo === "link" || c.tipo === "video" || c.tipo === "whatsapp";
+    var corpo = el("div", { class: "canal__corpo" }, [el("p", { class: "canal__rotulo", text: c.rotulo })]);
+    if (c.detalhe) corpo.appendChild(el("p", { class: "canal__detalhe", text: c.detalhe }));
+    if (c.tipo === "telefone" || c.tipo === "whatsapp" || c.tipo === "email") {
+      corpo.appendChild(el("p", { class: "canal__valor", text: c.valor }));
+    } else if (c.tipo === "link" || c.tipo === "video") {
+      var host = ""; try { host = new URL(c.valor).hostname; } catch (e) { host = ""; }
+      if (host) corpo.appendChild(el("p", { class: "canal__detalhe", text: host }));
+    } else {
+      var p = el("p", { class: "canal__valor" }); p.appendChild(comLinks(c.valor)); corpo.appendChild(p);
+    }
+    var li = el("li", { class: "canal" }, [corpo]);
+    if (href) {
+      var a = el("a", { class: "botao botao--canal", href: href }, [ROTULO_ACAO[c.tipo] || "Abrir"]);
+      a.setAttribute("aria-label", (ROTULO_ACAO[c.tipo] || "Abrir") + ": " + c.rotulo + (c.tipo === "telefone" || c.tipo === "whatsapp" || c.tipo === "email" ? " " + c.valor : ""));
+      if (externo) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+      li.appendChild(a);
+    }
+    return li;
+  }
+
+  function listaCanais(itens) {
+    var ul = el("ul", { class: "canais" });
+    itens.forEach(function (c) { ul.appendChild(cartaoCanal(c)); });
+    return ul;
+  }
+
+  function blocoCanais(sv) {
+    var canais = sv.simples.canais || [];
+    if (!canais.length) return null;
+    var soltos = canais.filter(function (c) { return !c.grupo; });
+    var grupos = [], porGrupo = {};
+    canais.forEach(function (c) {
+      if (!c.grupo) return;
+      if (!porGrupo[c.grupo]) { porGrupo[c.grupo] = []; grupos.push(c.grupo); }
+      porGrupo[c.grupo].push(c);
+    });
+    var titulo = sv.simples.canaisTitulo || "Onde e como pedir";
+    var sec = el("section", { class: "passo-sec", "aria-labelledby": "h-canais" }, [el("h2", { id: "h-canais", text: titulo })]);
+    if (soltos.length) sec.appendChild(listaCanais(soltos));
+    grupos.forEach(function (g) {
+      if (grupos.length >= 3) {
+        var d = el("details", { class: "grupo" }, [el("summary", { text: g }), listaCanais(porGrupo[g])]);
+        sec.appendChild(d);
+      } else {
+        sec.appendChild(el("h3", { class: "grupo__titulo", text: g }));
+        sec.appendChild(listaCanais(porGrupo[g]));
+      }
+    });
+    return sec;
+  }
+
+  function maisInfo(titulo, conteudo) {
+    return el("details", { class: "mais" }, [el("summary", { text: titulo }), el("div", { class: "mais__corpo" }, [conteudo])]);
+  }
+  function paragrafo(texto) { var p = el("p"); p.appendChild(comLinks(texto)); return p; }
+
   function telaServico(id) {
     var s = porId[id];
     if (!s) return telaNaoEncontrada();
     titulo(s.titulo);
     main.replaceChildren();
-    var c = s.campos;
+    var m = s.simples;
     var tema = temaPorId[s.tema];
 
-    /* resumo */
-    var dl = el("dl");
-    function linha(rotulo, texto) {
-      if (!texto) return;
-      dl.appendChild(el("dt", { text: rotulo }));
-      var dd = el("dd");
-      dd.appendChild(comLinks(texto.replace(/\s*\n\s*/g, " ")));
-      dl.appendChild(dd);
-    }
-    linha("O que é", c.o_que_e);
-    linha("Prazo", c.prazo_maximo);
-    linha("Quem responde", c.unidade_responsavel);
-
-    var resumo = el("section", { class: "resumo", "data-cor": tema.cor, "aria-labelledby": "h-resumo" }, [el("h2", { id: "h-resumo", text: "Em resumo" }), dl]);
-    var url = c.link_servico ? urlUnica(c.link_servico) : null;
-    if (url) {
-      var btn = el("a", { class: "botao", href: url, target: "_blank", rel: "noopener" }, ["Acessar o serviço"]);
-      btn.appendChild(el("span", { class: "so-leitor", text: " (abre em outra aba)" }));
-      resumo.appendChild(btn);
-    }
-
-    /* blocos por pergunta */
-    var blocos = [];
-    D.campos.forEach(function (campo) {
-      if (campo.id === "o_que_e" || !c[campo.id]) return;
-      blocos.push({ id: "c-" + campo.id, pergunta: campo.pergunta, texto: c[campo.id] });
-    });
-
-    var indiceOl = el("ol");
-    blocos.forEach(function (b) { indiceOl.appendChild(el("li", null, [el("a", { href: "#" + b.id, "data-ancora": b.id, text: b.pergunta })])); });
-    var indiceNav = el("nav", { class: "indice", "aria-labelledby": "h-indice" }, [el("h2", { id: "h-indice", text: "Nesta página" }), indiceOl]);
-
-    var conteudo = el("div");
-    blocos.forEach(function (b) {
-      var sec = el("section", { class: "bloco", id: b.id, "aria-labelledby": b.id + "-h" }, [el("h2", { id: b.id + "-h", text: b.pergunta })]);
-      sec.appendChild(blocoTexto(b.texto));
-      conteudo.appendChild(sec);
-    });
-
-    var btnImprimir = el("button", { type: "button", class: "botao botao--vazado", text: "Imprimir esta página" });
-    btnImprimir.addEventListener("click", function () { window.print(); });
-
-    conteudo.appendChild(el("div", { class: "ajuda" }, [
-      el("p", null, [el("strong", { text: "Encontrou algo errado ou desatualizado?" })]),
-      el("p", null, ["Fale com a ", el("a", { href: "#/servico/registrar-manifestacao-na-ouvidoria", text: "Ouvidoria" }), "."]),
-      el("p", null, ["Texto da Carta de Serviços, publicado em " + dataBr(s.publicado_em) + ". ", linkExterno(s.url, "Ver a página original no portal")]),
-      el("div", { class: "acoes" }, [btnImprimir, el("a", { class: "botao botao--vazado", href: "#/", text: "Buscar outro serviço" })])
-    ]));
-
-    main.appendChild(el("div", { class: "container" }, [
+    var topo = [
       migalhas([["#/", "Início"], ["#/tema/" + tema.id, tema.nome]], s.titulo),
       el("p", { class: "servico__tema" }, [etiquetaTema(tema)]),
       el("h1", { class: "servico__titulo", id: "h-servico", tabindex: "-1", text: s.titulo }),
-      resumo,
-      el("div", { class: "layout-servico" }, [indiceNav, conteudo])
-    ]));
+      el("p", { class: "lead", text: m.paraQueServe })
+    ];
+    if (m.paraQuem) topo.push(el("p", { class: "paraquem" }, [el("strong", { text: "Para quem: " }), m.paraQuem]));
 
-    /* âncoras internas sem mudar a rota (o hash é usado pelo roteador) */
-    indiceNav.addEventListener("click", function (e) {
-      var a = e.target.closest("a[data-ancora]");
-      if (!a) return;
-      e.preventDefault();
-      var alvo = document.getElementById(a.getAttribute("data-ancora"));
-      if (!alvo) return;
-      alvo.scrollIntoView();
-      var h2 = alvo.querySelector("h2");
-      h2.setAttribute("tabindex", "-1");
-      h2.focus({ preventScroll: true });
+    var fatos = el("dl", { class: "fatos", "data-cor": tema.cor }, [
+      el("div", { class: "fato" }, [el("dt", { text: "Quanto tempo leva" }), el("dd", { text: m.tempoCurto })]),
+      el("div", { class: "fato" }, [el("dt", { text: "Quem responde" }), el("dd", { text: m.quemRespondeCurto })])
+    ]);
+    topo.push(fatos);
+
+    if (m.acaoPrincipal) {
+      var btn = el("a", { class: "botao botao--grande", href: m.acaoPrincipal.url, target: "_blank", rel: "noopener" }, [m.acaoPrincipal.rotulo]);
+      btn.appendChild(el("span", { class: "so-leitor", text: " (abre em outra aba)" }));
+      topo.push(el("p", { class: "acao" }, [btn]));
+    }
+
+    var corpo = [];
+    if (m.antes && m.antes.length) {
+      var ul = el("ul", { class: "checklist" });
+      m.antes.forEach(function (t) { var li = el("li"); li.appendChild(comLinks(t)); ul.appendChild(li); });
+      corpo.push(el("section", { class: "passo-sec", "aria-labelledby": "h-antes" }, [el("h2", { id: "h-antes", text: "O que você precisa ter" }), ul]));
+    }
+    if (m.passos && m.passos.length) {
+      var ol = el("ol", { class: "passos" });
+      m.passos.forEach(function (t) { var li = el("li"); li.appendChild(comLinks(t)); ol.appendChild(li); });
+      corpo.push(el("section", { class: "passo-sec", "aria-labelledby": "h-passos" }, [el("h2", { id: "h-passos", text: "Como fazer" }), ol]));
+    }
+    var canais = blocoCanais(s);
+    if (canais) corpo.push(canais);
+    if (m.atencao) {
+      var at = el("div", { class: "atencao", role: "note" }, [el("strong", { text: "Atenção: " })]);
+      at.appendChild(comLinks(m.atencao));
+      corpo.push(at);
+    }
+
+    /* informações complementares, recolhidas para a página não pesar */
+    var extras = [];
+    if (m.tempo) extras.push(maisInfo("Detalhes sobre prazo e espera", paragrafo(m.tempo)));
+    if (m.quemResponde) extras.push(maisInfo("Quem responde pelo serviço", paragrafo(m.quemResponde)));
+    if (m.prioridade) extras.push(maisInfo("Quem tem prioridade no atendimento", paragrafo(m.prioridade)));
+    if (m.acompanhar) extras.push(maisInfo("Como acompanhar o seu pedido", paragrafo(m.acompanhar)));
+    if (m.opiniao) extras.push(maisInfo("Como dar sua opinião sobre o serviço", paragrafo(m.opiniao)));
+    (m.links || []).forEach(function (l) { extras.push(el("p", { class: "extra-link" }, [linkExterno(l.url, l.rotulo)])); });
+
+    var completo = el("div");
+    D.campos.forEach(function (campo) {
+      var texto = s.campos[campo.id];
+      if (!texto) return;
+      var sec = el("section", { class: "original" }, [el("h3", { text: campo.pergunta })]);
+      sec.appendChild(blocoTexto(texto));
+      completo.appendChild(sec);
     });
+    extras.push(maisInfo("Texto completo da Carta de Serviços", completo));
+
+    var extrasBox = el("section", { class: "extras", "aria-labelledby": "h-mais" }, [el("h2", { id: "h-mais", text: "Mais informações" })].concat(extras));
+
+    var revisao = m.revisado_por
+      ? "Texto em linguagem simples, revisado por " + m.revisado_por + (m.revisado_em ? " em " + dataBr(m.revisado_em) : "") + "."
+      : "Texto em linguagem simples, ainda sem revisão da unidade responsável. Em caso de dúvida, vale o texto completo da Carta.";
+    var btnImprimir = el("button", { type: "button", class: "botao botao--vazado", text: "Imprimir esta página" });
+    btnImprimir.addEventListener("click", function () { window.print(); });
+    var rodape = el("div", { class: "ajuda" }, [
+      el("p", { text: revisao }),
+      el("p", null, ["Carta de Serviços publicada em " + dataBr(s.publicado_em) + ". ", linkExterno(s.url, "Ver a página original no portal")]),
+      el("p", null, [el("strong", { text: "Encontrou algo errado ou desatualizado? " }), "Fale com a ", el("a", { href: "#/servico/registrar-manifestacao-na-ouvidoria", text: "Ouvidoria" }), "."]),
+      el("div", { class: "acoes" }, [btnImprimir, el("a", { class: "botao botao--vazado", href: "#/", text: "Buscar outro serviço" })])
+    ]);
+
+    main.appendChild(el("div", { class: "container container--servico" }, topo.concat(corpo, [extrasBox, rodape])));
   }
 
   function telaNaoEncontrada() {

@@ -124,6 +124,8 @@ def main():
     meta = json.loads((RAIZ / "data" / "carta_servicos.json").read_text(encoding="utf-8"))["metadados"]
 
     ids = {s["id"] for s in servicos}
+    simples = json.loads((RAIZ / "data" / "simplificado.json").read_text(encoding="utf-8"))
+    assert set(simples) == ids, f"simplificado.json não bate com os serviços: {set(simples) ^ ids}"
     tema_de = {}
     for tid, _, _, _, _, membros in TEMAS:
         for m in membros:
@@ -159,6 +161,7 @@ def main():
             "publicado_em": s["publicado_em"],
             "tema": tema_de[s["id"]],
             "palavras": PALAVRAS.get(s["id"], ""),
+            "simples": simples[s["id"]],
             "campos": campos,
         })
     saida["servicos"].sort(key=lambda x: x["titulo"].lower())

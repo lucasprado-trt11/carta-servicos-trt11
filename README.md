@@ -98,3 +98,15 @@ Teste local: `cd docs && python3 -m http.server 8000`.
 **Acessibilidade:** link "Ir para o conteúdo", marcos (header/main/footer), foco visível, navegação por teclado,
 aumento de letra, alto contraste, links que abrem em outra aba avisam leitores de tela, `prefers-reduced-motion`.
 Inclui o widget VLibras (tradutor de Libras do gov.br, carregado de vlibras.gov.br). Falta: teste com leitor de tela e com pessoas do público.
+
+## Textos em linguagem simples (página de cada serviço)
+
+Cada serviço tem uma versão simples em `data/simplificado.json`: para que serve, o que ter em mãos, passos numerados,
+botões de ação (ligar, WhatsApp, e-mail, abrir link) e informações extras recolhidas. O texto completo da Carta
+continua na página, em "Texto completo da Carta de Serviços".
+
+- **Conferir fidelidade:** `python3 validar_simplificado.py`. Todo telefone, e-mail, endereço, prazo, horário e número
+  da versão simples precisa existir no texto original (erro = algo inventado). Avisa também o que o original tem e a versão simples não cita.
+- **Revisão pela unidade:** preencha `revisado_por` e `revisado_em` (AAAA-MM-DD) no serviço. Enquanto estiver vazio, a página
+  avisa que o texto ainda não foi revisado pela unidade responsável.
+- Depois de editar: `python3 build_site.py`, `git commit` e `git push`.

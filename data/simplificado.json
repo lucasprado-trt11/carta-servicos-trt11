@@ -1,0 +1,1004 @@
+{
+ "registrar-manifestacao-na-ouvidoria": {
+  "resumoCurto": "Faça uma solicitação, reclamação, denúncia, sugestão ou elogio ao Tribunal.",
+  "paraQueServe": "Você pode fazer uma solicitação, reclamação, denúncia, sugestão ou elogio sobre os serviços e as informações do Tribunal Regional do Trabalho da 11ª Região.",
+  "tempoCurto": "Até 30 dias",
+  "quemRespondeCurto": "Ouvidoria",
+  "antes": [
+   "Se for preciso, documentos que comprovem o seu pedido."
+  ],
+  "passos": [
+   "Escolha um canal de atendimento e conte o que aconteceu.",
+   "A Ouvidoria lê a sua manifestação e, se for preciso, envia para a unidade responsável.",
+   "Você recebe a resposta final."
+  ],
+  "acaoPrincipal": {
+   "rotulo": "Registrar na internet",
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLScyGwmldH70PfOFmfMDs_Ekb__gTdANvHSHNOAViiqyCK4KcA/viewform?vc=0&c=0&w=1"
+  },
+  "canais": [
+   {
+    "tipo": "link",
+    "rotulo": "Formulário na internet",
+    "valor": "https://proad.trt11.jus.br/portal-proad/pages/public/formularios/ouvidoria.html"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone gratuito",
+    "valor": "0800 923 6210"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone fixo",
+    "valor": "(92) 3261-7402"
+   },
+   {
+    "tipo": "whatsapp",
+    "rotulo": "WhatsApp",
+    "valor": "(92) 9 8620-4668"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "ouvidoria@trt11.jus.br"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "https://meet.google.com/uvo-icnr-soo"
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente",
+    "valor": "Ouvidoria, 3º andar do Fórum Trabalhista de Manaus, Rua Ferreira Pena, 546, Centro."
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Por correspondência",
+    "valor": "Entregue na Ouvidoria (Fórum Trabalhista de Manaus, Rua Ferreira Pena, nº 546, Centro, CEP 69010-140, Manaus/AM) ou na Seção de Documentação (Protocolo), na Sede Judiciária, Rua Visconde de Porto Alegre, 1265, Praça 14 de Janeiro, 1º andar, CEP 69020-130, Manaus/AM."
+   }
+  ],
+  "tempo": "O prazo é de até 30 dias. Ele pode aumentar mais 30 dias, se o Tribunal justificar que precisa de mais tempo. No atendimento presencial, a ordem é de chegada, respeitadas as urgências e as prioridades legais.",
+  "prioridade": "Têm prioridade por lei: pessoas com deficiência, pessoas com transtorno do espectro autista, pessoas com 60 anos ou mais, gestantes, lactantes, quem está com criança de colo, pessoas obesas, pessoas com mobilidade reduzida, doadores de sangue e pessoas em situação de rua (Lei nº 10.048/2000 e Resolução CNJ nº 425/2021).",
+  "acompanhar": "Use a chave de acesso que chega no seu e-mail depois do registro. Consulte no Sistema Proad: https://proad.trt11.jus.br/proad/pages/consultamanifestacao.xhtml",
+  "opiniao": "Depois da resposta, você recebe um link para dar a sua opinião. A pesquisa também está em https://portal.trt11.jus.br/index.php/pesquisa-satisfacao-ouvidoria",
+  "atencao": "A Carta traz dois endereços para o Protocolo: Rua Visconde de Porto Alegre, 1265 (Sede Judiciária) e Av. Tefé, nº 930 (Sede Administrativa, térreo). Ligue antes para confirmar. A Carta também traz o número gratuito (92) 36210-7400, que parece ter um dígito a mais. Se não completar, use o 0800 923 6210.",
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "pedir-acesso-a-informacao": {
+  "resumoCurto": "Peça informações que o Tribunal produz ou guarda (Lei de Acesso à Informação).",
+  "paraQueServe": "Você pode pedir, a qualquer momento, informações que o Tribunal produziu ou guarda. Só não é possível quando a lei protege a informação (Lei de Acesso à Informação).",
+  "paraQuem": "Qualquer pessoa, física ou jurídica.",
+  "tempoCurto": "20 dias",
+  "quemRespondeCurto": "Ouvidoria",
+  "passos": [
+   "Faça o pedido por um canal da Ouvidoria.",
+   "A Ouvidoria analisa o pedido.",
+   "Se for preciso, ela envia o pedido para a unidade que tem a informação.",
+   "Você recebe a resposta final, de preferência por e-mail."
+  ],
+  "acaoPrincipal": {
+   "rotulo": "Fazer o pedido na internet",
+   "url": "https://proad.trt11.jus.br/portal-proad/pages/public/formularios/ouvidoria/6.html"
+  },
+  "canais": [
+   {
+    "tipo": "link",
+    "rotulo": "Formulário na internet",
+    "valor": "https://proad.trt11.jus.br/portal-proad/pages/public/formularios/ouvidoria/6.html"
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente",
+    "valor": "Na sala da Ouvidoria do TRT. A pessoa que atender você registra o pedido."
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "ouvidoria@trt11.jus.br"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone gratuito",
+    "valor": "0800 923 6210"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone fixo",
+    "valor": "(92) 3261-7402"
+   },
+   {
+    "tipo": "whatsapp",
+    "rotulo": "WhatsApp",
+    "valor": "(92) 9 8620-4668"
+   }
+  ],
+  "tempo": "A resposta vem em até 20 dias, contados do dia do registro. O prazo pode aumentar mais 10 dias, se o Tribunal justificar. No atendimento presencial, a ordem é de chegada, respeitadas as urgências e as prioridades legais.",
+  "prioridade": "Têm prioridade por lei: pessoas com deficiência, pessoas com transtorno do espectro autista, pessoas com 60 anos ou mais, gestantes, lactantes, quem está com criança de colo, pessoas obesas, pessoas com mobilidade reduzida, doadores de sangue e pessoas em situação de rua (Lei nº 10.048/2000 e Resolução CNJ nº 425/2021).",
+  "acompanhar": "Por e-mail (ouvidoria@trt11.jus.br), por telefone ou com o código de acesso gerado quando você registrou o pedido pelo formulário.",
+  "opiniao": "Depois da resposta, você recebe um link para dar a sua opinião. A pesquisa também está em https://portal.trt11.jus.br/index.php/pesquisa-satisfacao-ouvidoria",
+  "antes": [],
+  "revisado_por": "",
+  "revisado_em": "",
+  "atencao": "A Carta também traz o número gratuito (92) 36210-7400, que parece ter um dígito a mais. Se não completar, use o 0800 923 6210."
+ },
+ "plantao-judiciario-csc": {
+  "resumoCurto": "Atendimento de pedidos urgentes fora do horário normal, inclusive em feriados e fins de semana.",
+  "paraQueServe": "É o atendimento para pedidos urgentes, que precisam de resposta fora do horário normal. Funciona também em feriados e fins de semana.",
+  "tempoCurto": "Sem espera",
+  "quemRespondeCurto": "Plantão Judiciário",
+  "passos": [
+   "Envie o seu pedido pelo sistema PJe (peticionar).",
+   "Depois, ligue para a equipe do Plantão para avisar que enviou.",
+   "A pessoa plantonista confere se o caso é urgente o bastante para o Plantão.",
+   "Se for, o juiz ou a juíza decide e o processo segue para a unidade responsável."
+  ],
+  "canais": [
+   {
+    "tipo": "telefone",
+    "rotulo": "Varas do Trabalho de Manaus (1º grau)",
+    "valor": "(92) 98416-8682",
+    "grupo": "Telefones do Plantão"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Varas do Trabalho de Boa Vista (1º grau)",
+    "valor": "(95) 98411-1829",
+    "grupo": "Telefones do Plantão"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Tribunal (2º grau)",
+    "valor": "(92) 98416-3747",
+    "grupo": "Telefones do Plantão"
+   }
+  ],
+  "tempo": "Não há espera. O pedido é encaminhado na hora, a partir da sua ligação para a equipe do Plantão. A decisão do juiz ou da juíza segue a lei.",
+  "quemResponde": "A Presidência do Tribunal define, por portaria, o calendário semanal do Plantão (2º grau e 1º grau de Manaus e de Boa Vista).",
+  "prioridade": "Prioridades previstas em lei (art. 1048 do Código de Processo Civil).",
+  "acompanhar": "Por telefone e pelo sistema PJe.",
+  "opiniao": "Fale com a Ouvidoria, por um dos canais de atendimento.",
+  "links": [
+   {
+    "rotulo": "Ver o calendário e as portarias do Plantão",
+    "url": "https://bd.trt11.jus.br/xmlui/handle/bdtrt11/7844"
+   }
+  ],
+  "atencao": "Antes de ligar, o pedido já precisa estar enviado no PJe.",
+  "antes": [],
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "consultar-os-julgamentos-agendados": {
+  "resumoCurto": "Veja quais processos estão marcados para julgamento, com data e hora.",
+  "paraQueServe": "Mostra quais processos estão marcados para julgamento no Tribunal, com data e horário.",
+  "tempoCurto": "Imediato",
+  "quemRespondeCurto": "Secretaria do Pleno, Seções e Turmas",
+  "passos": [],
+  "acaoPrincipal": {
+   "rotulo": "Ver a pauta de julgamentos",
+   "url": "https://pje.trt11.jus.br/consultaprocessual/pautas"
+  },
+  "canais": [
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7246",
+    "grupo": "Pleno e Seções Especializadas (STPSE)"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7247",
+    "grupo": "Pleno e Seções Especializadas (STPSE)"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "sec.pleno@trt11.jus.br",
+    "grupo": "Pleno e Seções Especializadas (STPSE)"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "https://meet.google.com/skk-ieru-pmd",
+    "grupo": "Pleno e Seções Especializadas (STPSE)"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7225",
+    "grupo": "1ª Turma"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7253",
+    "grupo": "1ª Turma"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7264",
+    "grupo": "1ª Turma"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "sec.1turma@trt11.jus.br",
+    "grupo": "1ª Turma"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "https://meet.google.com/kvo-grmm-kje",
+    "grupo": "1ª Turma"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7281",
+    "grupo": "2ª Turma"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7284",
+    "grupo": "2ª Turma"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7254",
+    "grupo": "2ª Turma"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "sec.2turma@trt11.jus.br",
+    "grupo": "2ª Turma"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "https://meet.google.com/jbb-utzt-vhz",
+    "grupo": "2ª Turma"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7342",
+    "grupo": "3ª Turma"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7287",
+    "grupo": "3ª Turma"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "coat3@trt11.jus.br",
+    "grupo": "3ª Turma"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "http://meet.google.com/vzo-ojxd-itk",
+    "grupo": "3ª Turma"
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente",
+    "valor": "Secretaria do Pleno e Seções Especializadas e Turmas, 3º andar do prédio-sede.",
+    "grupo": "Para tirar dúvidas pessoalmente"
+   }
+  ],
+  "canaisTitulo": "Dúvidas? Fale com a secretaria",
+  "tempo": "Não há espera. A consulta é imediata.",
+  "quemResponde": "Secretaria do Pleno e Seções Especializadas e Turmas.",
+  "acompanhar": "Por telefone, e-mail, Balcão Virtual ou pessoalmente, com a Secretaria da Seção, da Turma ou do Pleno.",
+  "opiniao": "Fale com a Ouvidoria, por um dos canais de atendimento.",
+  "antes": [],
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "consultar-as-audiencias-agendadas-1-grau": {
+  "resumoCurto": "Veja as audiências marcadas, com data e horário.",
+  "paraQueServe": "Mostra as audiências marcadas, com data e horário.",
+  "tempoCurto": "Imediato",
+  "quemRespondeCurto": "Varas do Trabalho",
+  "passos": [],
+  "acaoPrincipal": {
+   "rotulo": "Ver as audiências marcadas",
+   "url": "https://pje.trt11.jus.br/consultaprocessual/pautas"
+  },
+  "canais": [
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente",
+    "valor": "Vá até o prédio da Vara do Trabalho. Veja os endereços das unidades em https://portal.trt11.jus.br/index.php/servidor/fale-conosco/e-mails-trt"
+   }
+  ],
+  "canaisTitulo": "Outra forma de consultar",
+  "tempo": "Não há espera. A consulta é imediata.",
+  "quemResponde": "Varas do Trabalho.",
+  "acompanhar": "Por telefone, e-mail ou Balcão Virtual, ou direto com a Secretaria da Vara do Trabalho, do Posto da Justiça do Trabalho (se houver) ou do Cejusc (centro de conciliação e mediação).",
+  "opiniao": "Fale com a Ouvidoria, por um dos canais de atendimento.",
+  "antes": [],
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "solicitar-inscricao-para-sustentacao-oral": {
+  "resumoCurto": "Advogados: peça para falar no julgamento ou para antecipar o julgamento do caso.",
+  "paraQueServe": "O advogado ou a advogada pode pedir para falar (sustentação oral) no julgamento do processo em que representa uma das partes. Também pode pedir que o caso seja julgado antes, se a lei permitir.",
+  "paraQuem": "Advogado ou advogada nomeado(a) no processo.",
+  "tempoCurto": "Imediato",
+  "quemRespondeCurto": "Secretaria do Pleno, Seções e Turmas",
+  "antes": [
+   "Estar oficialmente nomeado(a) como advogado(a) da parte no processo.",
+   "Fazer o pedido entre a publicação da pauta e o início da sessão virtual."
+  ],
+  "passos": [
+   "Faça o pedido por e-mail à secretaria da unidade em que está o processo (veja os e-mails abaixo).",
+   "A secretaria inclui o seu pedido na pauta de julgamento do processo."
+  ],
+  "canais": [
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "sec.pleno@trt11.jus.br",
+    "grupo": "Secretaria do Pleno e Seções Especializadas"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "sec.1turma@trt11.jus.br",
+    "grupo": "1ª Turma"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "sustentacao.2turma@trt11.jus.br",
+    "grupo": "2ª Turma"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "coat3@trt11.jus.br",
+    "grupo": "3ª Turma"
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente",
+    "valor": "Secretaria do Pleno e Seções Especializadas e Turmas, 3º andar do prédio-sede.",
+    "grupo": "Se preferir ir pessoalmente"
+   }
+  ],
+  "tempo": "O pedido é atendido de imediato. Ele tem de ser feito antes do início da sessão virtual. Os pedidos são atendidos por ordem de chegada, respeitadas as urgências e as prioridades legais.",
+  "quemResponde": "Secretaria do Pleno e Seções Especializadas e Turmas.",
+  "prioridade": "Prioridades previstas em lei (art. 1048 do Código de Processo Civil) e no Regimento Interno do TRT11 (art. 81).",
+  "acompanhar": "Pelos canais de contato das secretarias das Turmas, das Seções Especializadas e do Tribunal Pleno (telefone, e-mail ou Balcão Virtual).",
+  "opiniao": "Fale com a secretaria responsável pelo processo ou com a Ouvidoria.",
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "balcao-virtual-csc": {
+  "resumoCurto": "Atendimento por videochamada, das 7h30 às 14h30, sem agendar.",
+  "paraQueServe": "É uma sala on-line para você ser atendido à distância, das 7h30 às 14h30.",
+  "tempoCurto": "Imediato",
+  "quemRespondeCurto": "Cada unidade",
+  "antes": [
+   "Internet.",
+   "Câmera e microfone no celular ou no computador.",
+   "Documento de identificação com foto.",
+   "Número completo do processo ou nome e CPF da parte."
+  ],
+  "passos": [
+   "Entre no link da sala on-line da unidade em que quer ser atendido(a). Ele fica no portal do Tribunal. A sala costuma ser no Zoom ou no Google Meet.",
+   "Mostre o seu documento e diga o número do processo.",
+   "Faça o seu pedido."
+  ],
+  "acaoPrincipal": {
+   "rotulo": "Abrir o Balcão Virtual",
+   "url": "https://portal.trt11.jus.br/index.php/servidor/fale-conosco/balcao-virtual"
+  },
+  "tempo": "O atendimento é imediato, no horário de atendimento ao público do Tribunal, na ordem em que você entra na sala. Não precisa agendar. A resposta ao seu pedido pode demorar, conforme a complexidade.",
+  "quemResponde": "Cada unidade responde pelas suas informações.",
+  "prioridade": "Não há. O atendimento segue a ordem de entrada na sala virtual.",
+  "acompanhar": "Por videoconferência, e-mail ou WhatsApp.",
+  "canais": [],
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "balcao-visual": {
+  "resumoCurto": "Atendimento em Libras, por videochamada, para pessoas surdas ou com deficiência auditiva.",
+  "paraQueServe": "É uma sala on-line com atendimento em Libras, para pessoas surdas ou com deficiência auditiva. Funciona de segunda a sexta, das 11h às 14h30.",
+  "tempoCurto": "Imediato",
+  "quemRespondeCurto": "SEGEAMBI",
+  "antes": [
+   "Internet.",
+   "Câmera e microfone no celular ou no computador.",
+   "Documento de identificação com foto.",
+   "Número completo do processo ou nome e CPF da parte."
+  ],
+  "passos": [
+   "Entre na sala on-line (Google Meet) pelo link abaixo. Uma pessoa que sabe Libras e está de plantão atende você.",
+   "Mostre o seu documento e diga o número do processo.",
+   "Faça o seu pedido."
+  ],
+  "acaoPrincipal": {
+   "rotulo": "Abrir o Balcão Visual",
+   "url": "https://portal.trt11.jus.br/index.php/servidor/balcao-visual-libras"
+  },
+  "canais": [
+   {
+    "tipo": "video",
+    "rotulo": "Sala do Balcão Visual (videochamada)",
+    "valor": "https://meet.google.com/qca-egfd-fjo"
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente, com tradução à distância",
+    "valor": "Vá à Vara do Trabalho ou ao prédio do Tribunal (judicial ou administrativo). Quem atende você aciona o Balcão Visual, e uma pessoa habilitada em Libras traduz à distância."
+   }
+  ],
+  "tempo": "O atendimento é imediato. Não precisa agendar. Se for preciso, a pessoa que atende também pode entrar no Balcão Virtual da 1ª ou da 2ª instância para ajudar na consulta.",
+  "quemResponde": "Seção de Gestão Socioambiental, Acessibilidade e Inclusão (SEGEAMBI).",
+  "prioridade": "Não há. O atendimento segue a ordem de entrada na sala virtual.",
+  "acompanhar": "Por videoconferência.",
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "cadastrar-advogados-as": {
+  "resumoCurto": "Cadastro de advogados e advogadas para usar o PJe.",
+  "paraQueServe": "Faz o cadastro do advogado ou da advogada no PJe (Processo Judicial Eletrônico da Justiça do Trabalho), para poder usar o sistema.",
+  "paraQuem": "Advogados e advogadas.",
+  "tempoCurto": "Imediato",
+  "quemRespondeCurto": "Coordenadoria de Sistemas Processuais",
+  "antes": [
+   "Certificado digital no padrão ICP-Brasil.",
+   "Programa assinador PJeOffice Pro instalado. Baixe em https://pjeoffice.trf3.jus.br",
+   "Em alguns computadores, pode ser preciso instalar a cadeia de certificação digital da ICP-Brasil. O gerenciador e os drivers do token vêm da autoridade certificadora."
+  ],
+  "passos": [
+   "Prepare o computador com os programas e equipamentos.",
+   "Entre no site do PJe do Tribunal Regional do Trabalho em que você quer atuar. Vai aparecer a tela de login.",
+   "Clique em “Seu certificado digital”. Conecte o cartão (smartcard) na leitora ou o token na porta USB.",
+   "Clique em “Entrar com PDPJ - Plataforma Digital do Poder Judiciário”. O PJe leva você ao acesso pela PDPJ.",
+   "Digite a senha (PIN) do certificado digital e clique em “OK”.",
+   "O sistema busca suas informações na Receita Federal e no Cadastro Nacional de Advogados (CNA) e mostra um formulário. Preencha com seus dados pessoais, confirme e finalize."
+  ],
+  "canais": [
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7415"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7335"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "csp@trt11.jus.br"
+   }
+  ],
+  "canaisTitulo": "Precisa de ajuda?",
+  "tempo": "Imediato. Você mesmo faz o cadastro (autoatendimento).",
+  "quemResponde": "Coordenadoria de Sistemas Processuais (CSP).",
+  "acompanhar": "Pelos canais de atendimento do Tribunal.",
+  "atencao": "Faça o cadastro e assine o termo de compromisso no primeiro acesso ao PJe de 1ª instância. Repita o processo no PJe de 2ª instância. Depois de entrar no PJe, você pode atualizar seus dados (endereço, e-mail) no menu Cadastro > Alteração.",
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "atendimento-ao-usuario-do-pje": {
+  "resumoCurto": "Ajuda e suporte para quem tem dificuldade de usar o PJe.",
+  "paraQueServe": "Ajuda quem usa o PJe. Dá orientação e suporte quando há dificuldade para entrar no sistema, erros técnicos ou outros problemas.",
+  "tempoCurto": "Imediato",
+  "quemRespondeCurto": "Coordenadoria de Sistemas Processuais",
+  "passos": [
+   "Ligue ou escreva para o suporte do Tribunal e explique o problema que você encontrou no PJe.",
+   "A equipe avalia o pedido e dá a orientação ou a solução.",
+   "Se o problema for mais difícil, ele vai para uma equipe especializada.",
+   "Você recebe a resposta: solução, explicação ou encaminhamento."
+  ],
+  "canais": [
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7415"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7335"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "csp@trt11.jus.br"
+   }
+  ],
+  "tempo": "Imediato. Se o caso for muito complexo, ou se for preciso abrir um chamado no JIRA, o tempo de resposta pode ser maior. O tempo varia conforme a dificuldade do problema.",
+  "quemResponde": "Coordenadoria de Sistemas Processuais.",
+  "prioridade": "Têm prioridade os problemas ou erros que fazem o sistema parar e impedem o uso.",
+  "acompanhar": "Pelo número do chamado, por e-mail (csp@trt11.jus.br) ou por telefone ((92) 3621-7415 ou (92) 3621-7335).",
+  "opiniao": "No fim do atendimento, pela Pesquisa de Satisfação, ou falando com a Ouvidoria do Tribunal.",
+  "antes": [],
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "acessar-o-pje-csc": {
+  "resumoCurto": "Entre no PJe para ver e tratar processos trabalhistas pela internet.",
+  "paraQueServe": "Permite que quem já tem cadastro entre no PJe, o sistema usado para cuidar de processos trabalhistas pela internet. Nele você pode abrir ações, consultar processos, enviar documentos e acompanhar prazos e decisões.",
+  "paraQuem": "Quem já está cadastrado(a) no PJe.",
+  "tempoCurto": "Imediato",
+  "quemRespondeCurto": "Coordenadoria de Sistemas Processuais",
+  "antes": [
+   "Internet.",
+   "Certificado digital válido ou login e senha.",
+   "Programas instalados no computador, como o PJeOffice Pro ou o PJe Portable.",
+   "De preferência, use o navegador Mozilla Firefox."
+  ],
+  "passos": [
+   "Entre no link do PJe, no site do Tribunal.",
+   "Clique em “Entrar com PDPJ” e faça o login."
+  ],
+  "acaoPrincipal": {
+   "rotulo": "Entrar no PJe",
+   "url": "https://portal.trt11.jus.br/index.php/sociedades/pje"
+  },
+  "canais": [
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7415"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7335"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "csp@trt11.jus.br"
+   }
+  ],
+  "canaisTitulo": "Precisa de ajuda?",
+  "tempo": "O acesso é imediato e funciona 24 horas por dia, 7 dias por semana. Se houver falha técnica, o tempo para o sistema voltar depende da equipe de suporte. As manutenções são feitas, de preferência, nos fins de semana, e o Tribunal avisa no site com antecedência.",
+  "quemResponde": "Coordenadoria de Sistemas Processuais.",
+  "opiniao": "Depois do serviço, você recebe uma pesquisa de satisfação por e-mail. Também pode opinar pela Ouvidoria.",
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "consultar-quando-o-sistema-pje-ficou-indisponivel-fora-do-ar": {
+  "resumoCurto": "Veja as certidões que comprovam quando o PJe ficou fora do ar.",
+  "paraQueServe": "Mostra os períodos em que o PJe ficou fora do ar. Ajuda a comprovar a falha, principalmente quando ela afeta prazos de processos.",
+  "paraQuem": "Partes, advogados e advogadas e outras pessoas que usam o PJe.",
+  "tempoCurto": "Imediato",
+  "quemRespondeCurto": "SETIC",
+  "antes": [
+   "Internet."
+  ],
+  "passos": [
+   "Entre no site do Tribunal, na página de indisponibilidade do sistema.",
+   "Escolha a data da indisponibilidade que você precisa consultar.",
+   "Clique na certidão dessa data.",
+   "Salve ou imprima a certidão para usar quando precisar."
+  ],
+  "acaoPrincipal": {
+   "rotulo": "Ver as certidões",
+   "url": "https://portal.trt11.jus.br/index.php/indisponibilidade-do-sistema"
+  },
+  "tempo": "A consulta é imediata e fica disponível 24 horas por dia, depois que o Tribunal publica a certidão de indisponibilidade no site.",
+  "quemResponde": "Secretaria de Tecnologia da Informação e Comunicações (SETIC).",
+  "acompanhar": "Para a consulta, não se aplica. Se você fez uma manifestação, acompanhe no Sistema Proad (https://proad.trt11.jus.br/proad/pages/consultamanifestacao.xhtml), com a chave de acesso.",
+  "canais": [],
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "cadastrar-peritos-as-tradutores-as-e-interpretes": {
+  "resumoCurto": "Cadastro nacional de peritos, tradutores e intérpretes que atuam em processos.",
+  "paraQueServe": "É o cadastro nacional de profissionais que atuam em processos quando é preciso conhecimento técnico (peritos), tradução de outro idioma (tradutores) ou ajuda na comunicação entre línguas diferentes (intérpretes). Foi criado pela Resolução CSJT nº 247/2019.",
+  "paraQuem": "Peritos, tradutores e intérpretes.",
+  "tempoCurto": "Até 30 dias",
+  "quemRespondeCurto": "Secretaria-Geral Judiciária",
+  "antes": [
+   "Concordar com o termo de compromisso, que traz os deveres e as obrigações da Resolução CSJT nº 247/2019.",
+   "Dados pessoais: nome, CPF, data de nascimento, endereço, telefone, e-mail, número do NIT ou PIS, entre outros.",
+   "Número de inscrição municipal (ISS): peça na Prefeitura ou na Secretaria de Tributos da cidade onde você mora.",
+   "Dados profissionais: profissão e categoria (intérprete, perito ou tradutor), especialidade, minicurrículo, registro no órgão de classe e locais onde quer atuar.",
+   "Dados bancários: agência e número da conta corrente, para receber os valores das perícias.",
+   "Documentos que comprovem os dados pessoais, fiscais, profissionais e bancários."
+  ],
+  "passos": [
+   "Faça o cadastro no sistema AJ/JT, pela internet. Informe os dados e envie os documentos que os comprovam.",
+   "O Tribunal analisa o seu cadastro."
+  ],
+  "acaoPrincipal": {
+   "rotulo": "Fazer o cadastro",
+   "url": "https://aj.sigeo.jt.jus.br/aj2/internetaberto/novoprofissional.jsf"
+  },
+  "tempo": "Até 30 dias. Os cadastros são analisados na ordem em que chegam ao Tribunal.",
+  "quemResponde": "Secretaria-Geral Judiciária.",
+  "acompanhar": "Pelo sistema AJ/JT ou pelo e-mail sec.judiciaria@trt11.jus.br.",
+  "canais": [],
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "peticionar-na-corregedoria-regional": {
+  "resumoCurto": "Pedidos sobre a atuação de juízes e juízas de 1ª instância, quando não cabe outro recurso.",
+  "paraQueServe": "Serve para apresentar pedidos sobre a atuação de juízes e juízas de 1ª instância, quando não cabe nenhum outro recurso. Os principais tipos são Correição Parcial, Pedido de Providências e Reclamação Disciplinar.",
+  "tempoCurto": "Sem prazo definido",
+  "quemRespondeCurto": "Corregedoria",
+  "antes": [
+   "Certificado digital válido.",
+   "Pedido formal, assinado por você ou por seu advogado ou advogada, conforme as regras do TRT11.",
+   "Documentos exigidos pela Consolidação dos Provimentos da Corregedoria Regional, se for o caso."
+  ],
+  "passos": [
+   "Envie o pedido (petição).",
+   "O pedido passa por uma análise inicial.",
+   "Ele vai para o setor ou a autoridade responsável, que toma conhecimento e responde.",
+   "É feita a análise e preparada uma decisão, parecer ou resposta.",
+   "Você recebe a resposta."
+  ],
+  "acaoPrincipal": {
+   "rotulo": "Entrar no PJe-Cor",
+   "url": "https://corregedoria.pje.jus.br/login.seam"
+  },
+  "canais": [
+   {
+    "tipo": "link",
+    "rotulo": "Sistema PJe-Cor (com certificado digital)",
+    "valor": "https://corregedoria.pje.jus.br/login.seam"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "ass.corregedoria@trt11.jus.br",
+    "detalhe": "Se você não tem advogado(a) nem certificado digital, pode enviar o pedido por e-mail direto ao Corregedor ou à Corregedoria.",
+    "grupo": null
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente",
+    "valor": "Secretaria da Corregedoria ou Coordenadoria Jurídica da Corregedoria, conforme o tipo de pedido (classe processual)."
+   }
+  ],
+  "tempo": "Não há prazo máximo definido em norma. No atendimento presencial, a ordem é de chegada, respeitadas as prioridades de atendimento. O tempo médio de atendimento é de 30 minutos.",
+  "quemResponde": "Corregedoria.",
+  "prioridade": "Prioridades previstas em lei (art. 1048 do Código de Processo Civil).",
+  "acompanhar": "Pelo número do processo no PJe-Cor (https://corregedoria.pje.jus.br/login.seam), ou falando com a Corregedoria por e-mail, telefone ou pessoalmente.",
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "solicitar-credenciamento-como-leiloeiro-ou-leiloeira": {
+  "resumoCurto": "Credenciamento de leiloeiros e leiloeiras para os leilões da Justiça do Trabalho.",
+  "paraQueServe": "É o processo para o leiloeiro ou a leiloeira pública poder atuar nos leilões judiciais da Justiça do Trabalho. O Tribunal confere se a pessoa cumpre os requisitos.",
+  "paraQuem": "Leiloeiros e leiloeiras públicos(as).",
+  "tempoCurto": "Conforme o edital",
+  "quemRespondeCurto": "SEHASP",
+  "antes": [
+   "Estar registrado(a) na Junta Comercial do Estado ou do Distrito Federal (Decreto Federal nº 21.981/1932).",
+   "Cumprir os requisitos específicos do Tribunal."
+  ],
+  "passos": [
+   "Faça o pedido formal de credenciamento.",
+   "O Tribunal analisa a sua documentação.",
+   "Você é incluído(a) na lista oficial de credenciados."
+  ],
+  "canais": [
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual da Hasta Pública (videochamada)",
+    "valor": "https://meet.google.com/thy-srth-ttj"
+   },
+   {
+    "tipo": "link",
+    "rotulo": "Resolução e modelos (Anexo I)",
+    "valor": "https://bd.trt11.jus.br/xmlui/handle/bdtrt11/837598"
+   }
+  ],
+  "tempo": "O prazo muda conforme o edital divulgado pelo Tribunal. Consulte o prazo do Tribunal onde você fez o pedido. Os cadastros são analisados na ordem em que chegam.",
+  "quemResponde": "Seção de Hastas Públicas (SEHASP).",
+  "acompanhar": "O Tribunal informa o andamento do pedido por e-mail, telefone e pessoalmente.",
+  "atencao": "A escolha de quem vai atuar em cada leilão, entre os credenciados, pode ser por rodízio ou conforme as regras do Tribunal.",
+  "revisado_por": "",
+  "revisado_em": ""
+ },
+ "conciliacao-csc": {
+  "resumoCurto": "Resolva o conflito por acordo, com ajuda de um conciliador, antes ou durante o processo.",
+  "paraQueServe": "É uma forma fácil e rápida de resolver um conflito com a ajuda de uma terceira pessoa, o conciliador ou a conciliadora. Pode ser um juiz, uma juíza ou um servidor que trabalha sob a supervisão de um magistrado. Essa pessoa pode sugerir soluções. A conciliação pode acontecer antes de o processo começar (reclamação pré-processual, RPP) ou durante o processo.",
+  "tempoCurto": "Em até 15 dias",
+  "quemRespondeCurto": "Nupemec/Cejusc",
+  "antes": [
+   "Nome das partes.",
+   "Número do processo.",
+   "Dados de contato."
+  ],
+  "passos": [
+   "Faça o pedido de conciliação por um dos canais abaixo, ou diretamente no processo.",
+   "A audiência é marcada e realizada.",
+   "Você é informado(a) do resultado da audiência."
+  ],
+  "acaoPrincipal": {
+   "rotulo": "Pedir conciliação na internet",
+   "url": "https://portal.trt11.jus.br/index.php/inscricao-de-processos-em-conciliacao"
+  },
+  "canais": [
+   {
+    "tipo": "link",
+    "rotulo": "Formulário na internet",
+    "valor": "https://portal.trt11.jus.br/index.php/inscricao-de-processos-em-conciliacao"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "coonupemec@trt11.jus.br",
+    "grupo": "Nupemec/Cejusc-JT 2º grau"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3627-2118",
+    "grupo": "Nupemec/Cejusc-JT 2º grau"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "https://cejusc2.audiencia.site/",
+    "grupo": "Nupemec/Cejusc-JT 2º grau"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "audienciavirtual.nupemec@trt11.jus.br",
+    "grupo": "Cejusc-JT 1º grau de Manaus"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3627-2114",
+    "grupo": "Cejusc-JT 1º grau de Manaus"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3627-2116",
+    "grupo": "Cejusc-JT 1º grau de Manaus"
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente",
+    "valor": "Fórum Trabalhista de Manaus, 3º andar, setor Cejusc. Rua Ferreira Pena, nº 546, Centro, Manaus-AM, CEP 69010-140. Atendimento das 7h30 às 14h30.",
+    "grupo": "Cejusc-JT 1º grau de Manaus"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "https://cejusc1.audiencia.site",
+    "grupo": "Cejusc-JT 1º grau de Manaus"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "cejusc.boavista@trt11.jus.br",
+    "grupo": "Cejusc-JT 1º grau de Boa Vista"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7269",
+    "grupo": "Cejusc-JT 1º grau de Boa Vista"
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente",
+    "valor": "Fórum Trabalhista de Boa Vista, 4º andar. Av. Benjamin Constant, nº 1.853, Centro, Boa Vista-RR, CEP 69305-670. Atendimento das 7h30 às 14h30.",
+    "grupo": "Cejusc-JT 1º grau de Boa Vista"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "https://cejusc.audiencia.site/",
+    "grupo": "Cejusc-JT 1º grau de Boa Vista"
+   }
+  ],
+  "tempo": "Não há prazo fixo, mas normalmente o atendimento acontece em até 15 dias, conforme as datas livres para a audiência. O prazo final depende de como as partes resolvem o conflito.",
+  "quemResponde": "Coordenadoria de apoio ao Nupemec/Cejusc de 2º grau e Divisões de apoio ao Cejusc-JT dos fóruns trabalhistas de Manaus e de Boa Vista.",
+  "prioridade": "Prioridades previstas em lei (art. 1048 do Código de Processo Civil).",
+  "acompanhar": "Por telefone, e-mail ou Balcão Virtual, direto com o Cejusc. Para acompanhar uma manifestação, fale com a Ouvidoria.",
+  "revisado_por": "",
+  "revisado_em": "",
+  "links": [
+   {
+    "rotulo": "Página da Conciliação e Mediação no portal",
+    "url": "https://portal.trt11.jus.br/index.php/inicio-concilicacao"
+   }
+  ],
+  "opiniao": "Fale com a Ouvidoria ou use o formulário de satisfação do site: https://docs.google.com/forms/d/1uKCJT4Zj1CFbmYVdZaiwI72NdLKvFCMSRXDrmlcP_qA/viewform?ts=635960ce&edit_requested=true"
+ },
+ "mediacao-pre-processual-csc": {
+  "resumoCurto": "Um juiz ajuda as partes a conversar e fazer acordo antes de entrar com a ação. É grátis.",
+  "paraQueServe": "É uma forma simples e gratuita de resolver problemas individuais de trabalho. Um juiz ou uma juíza ajuda as pessoas envolvidas a conversar e chegar a um acordo. É opcional e acontece antes de entrar com a ação.",
+  "tempoCurto": "Depende das partes",
+  "quemRespondeCurto": "Nupemec/Cejusc",
+  "antes": [
+   "Quem são as partes envolvidas.",
+   "Dados de contato.",
+   "Um resumo do problema."
+  ],
+  "passos": [
+   "Faça o pedido. Se você tem advogado ou advogada, ele ou ela faz o pedido (Reclamação Pré-Processual, RPP) no PJe. Se não tem, use o formulário no site.",
+   "A audiência acontece na data marcada.",
+   "Depois da audiência, as partes recebem o resultado do que foi decidido."
+  ],
+  "acaoPrincipal": {
+   "rotulo": "Pedir mediação na internet",
+   "url": "https://portal.trt11.jus.br/index.php/mediacao-pre-processual"
+  },
+  "canais": [
+   {
+    "tipo": "link",
+    "rotulo": "Formulário na internet",
+    "valor": "https://portal.trt11.jus.br/index.php/mediacao-pre-processual"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "coonupemec@trt11.jus.br",
+    "grupo": "Nupemec/Cejusc-JT 2º grau"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3627-2118",
+    "grupo": "Nupemec/Cejusc-JT 2º grau"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "https://cejusc2.audiencia.site/",
+    "grupo": "Nupemec/Cejusc-JT 2º grau"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "audienciavirtual.nupemec@trt11.jus.br",
+    "grupo": "Cejusc-JT 1º grau de Manaus"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3627-2114",
+    "grupo": "Cejusc-JT 1º grau de Manaus"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3627-2116",
+    "grupo": "Cejusc-JT 1º grau de Manaus"
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente",
+    "valor": "Fórum Trabalhista de Manaus, 3º andar, setor Cejusc. Rua Ferreira Pena, nº 546, Centro, Manaus-AM, CEP 69010-140. Atendimento das 7h30 às 14h30.",
+    "grupo": "Cejusc-JT 1º grau de Manaus"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "https://cejusc1.audiencia.site",
+    "grupo": "Cejusc-JT 1º grau de Manaus"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "cejusc.boavista@trt11.jus.br",
+    "grupo": "Cejusc-JT 1º grau de Boa Vista"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3621-7269",
+    "grupo": "Cejusc-JT 1º grau de Boa Vista"
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente",
+    "valor": "Fórum Trabalhista de Boa Vista, 4º andar. Av. Benjamin Constant, nº 1.853, Centro, Boa Vista-RR, CEP 69305-670. Atendimento das 7h30 às 14h30.",
+    "grupo": "Cejusc-JT 1º grau de Boa Vista"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "https://cejusc.audiencia.site/",
+    "grupo": "Cejusc-JT 1º grau de Boa Vista"
+   }
+  ],
+  "tempo": "O tempo depende de como as partes resolvem o conflito. O procedimento é simplificado. Em pedidos urgentes, as sessões são marcadas com brevidade.",
+  "quemResponde": "Coordenadoria de apoio ao Nupemec/Cejusc de 2º grau e Divisões de apoio ao Cejusc-JT dos fóruns trabalhistas de Manaus e de Boa Vista.",
+  "prioridade": "Prioridades previstas em lei (art. 1048 do Código de Processo Civil). Em pedidos urgentes de mediação, as sessões são marcadas com brevidade.",
+  "acompanhar": "Por telefone, e-mail ou Balcão Virtual, direto com a unidade responsável (Nupemec/Cejusc-JT 2º grau, Cejusc-JT 1º grau de Manaus ou de Boa Vista). Para acompanhar uma manifestação, fale com a Ouvidoria.",
+  "atencao": "Não há custo para quem participa.",
+  "revisado_por": "",
+  "revisado_em": "",
+  "links": [
+   {
+    "rotulo": "Página da Conciliação e Mediação no portal",
+    "url": "https://portal.trt11.jus.br/index.php/inicio-concilicacao"
+   }
+  ],
+  "opiniao": "Fale com a Ouvidoria ou use o formulário de satisfação do site: https://docs.google.com/forms/d/1uKCJT4Zj1CFbmYVdZaiwI72NdLKvFCMSRXDrmlcP_qA/viewform?ts=635960ce&edit_requested=true"
+ },
+ "mediacao-pre-processual-coletiva-csc": {
+  "resumoCurto": "Um juiz ajuda sindicatos e empresas a conversar e fazer acordo, antes do processo. É grátis.",
+  "paraQueServe": "É uma forma simples e gratuita de resolver conflitos coletivos de trabalho, como os entre sindicatos e empresas, com a ajuda de um juiz ou uma juíza. Só acontece se as partes quiserem, antes de o processo começar na Justiça.",
+  "tempoCurto": "Depende das partes",
+  "quemRespondeCurto": "Nupemec/Cejusc 2º grau",
+  "antes": [
+   "Quem são as partes envolvidas.",
+   "Dados de contato.",
+   "Um resumo do problema que levou à busca da mediação."
+  ],
+  "passos": [
+   "Faça o pedido. Se você tem advogado ou advogada, ele ou ela faz o pedido (Reclamação Pré-Processual, RPP) no PJe. Se não tem, use o formulário no site.",
+   "O Tribunal fala com a outra parte para saber se ela quer participar da audiência de mediação.",
+   "Se a outra parte não aceitar, quem fez o pedido é avisado(a) de que a audiência não pode acontecer naquele momento.",
+   "Se ela aceitar, a audiência é marcada e acontece na data marcada.",
+   "Depois da audiência, as partes recebem o resultado do que foi decidido."
+  ],
+  "acaoPrincipal": {
+   "rotulo": "Pedir mediação na internet",
+   "url": "https://portal.trt11.jus.br/index.php/mediacao-pre-processual"
+  },
+  "canais": [
+   {
+    "tipo": "link",
+    "rotulo": "Formulário na internet",
+    "valor": "https://portal.trt11.jus.br/index.php/mediacao-pre-processual"
+   },
+   {
+    "tipo": "email",
+    "rotulo": "E-mail",
+    "valor": "coonupemec@trt11.jus.br"
+   },
+   {
+    "tipo": "telefone",
+    "rotulo": "Telefone",
+    "valor": "(92) 3627-2118"
+   },
+   {
+    "tipo": "video",
+    "rotulo": "Balcão Virtual (videochamada)",
+    "valor": "https://cejusc2.audiencia.site/"
+   },
+   {
+    "tipo": "endereco",
+    "rotulo": "Pessoalmente",
+    "valor": "Fórum Trabalhista de Manaus, 3º andar, setor Coordenadoria de apoio ao Nupemec/Cejusc 2º grau. Rua Ferreira Pena, nº 546, Centro, Manaus-AM, CEP 69010-140. Atendimento das 7h30 às 14h30."
+   }
+  ],
+  "tempo": "O tempo depende de como as partes resolvem o conflito. O procedimento é simplificado. Em pedidos urgentes, as sessões são marcadas com brevidade.",
+  "quemResponde": "Coordenadoria de apoio ao Nupemec/Cejusc de 2º grau.",
+  "prioridade": "Prioridades previstas em lei (art. 1048 do Código de Processo Civil). Em pedidos urgentes de mediação, as sessões são marcadas com brevidade.",
+  "acompanhar": "Por telefone, e-mail ou Balcão Virtual/Visual, direto com a Coordenadoria de apoio ao Nupemec/Cejusc de 2º grau. Para acompanhar uma manifestação, fale com a Ouvidoria.",
+  "atencao": "Não há custo para quem participa.",
+  "revisado_por": "",
+  "revisado_em": "",
+  "links": [
+   {
+    "rotulo": "Página da Conciliação e Mediação no portal",
+    "url": "https://portal.trt11.jus.br/index.php/inicio-concilicacao"
+   }
+  ],
+  "opiniao": "Fale com a Ouvidoria ou use o formulário de satisfação do site: https://docs.google.com/forms/d/1uKCJT4Zj1CFbmYVdZaiwI72NdLKvFCMSRXDrmlcP_qA/viewform?ts=635960ce&edit_requested=true"
+ }
+}
