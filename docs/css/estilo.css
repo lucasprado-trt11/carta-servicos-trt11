@@ -138,11 +138,12 @@ html.alto-contraste .inicio { background: none; }
   font-family: var(--fonte-titulo); font-weight: 400; text-transform: uppercase; letter-spacing: .02em;
   font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: 1; color: var(--azul-escuro); margin: 0;
 }
-.inicio h1::after { /* dois retângulos 2:1, como no manual da JT */
-  content: ""; display: block; width: 56px; height: 12px; margin: 1rem auto 1.75rem;
+.inicio h1::before { /* dois retângulos 2:1, como no manual da JT, à frente da pergunta */
+  content: ""; display: inline-block; width: 56px; height: 12px; margin-right: .3em; vertical-align: .28em;
   background: linear-gradient(90deg, var(--verde-escuro) 0 24px, transparent 24px 32px, var(--amarelo) 32px 56px);
 }
-html.alto-contraste .inicio h1::after { background: linear-gradient(90deg, #FFDD33 0 24px, transparent 24px 32px, #fff 32px 56px); }
+.inicio h1 { margin-bottom: 1.25rem; }
+html.alto-contraste .inicio h1::before { background: linear-gradient(90deg, #FFDD33 0 24px, transparent 24px 32px, #fff 32px 56px); }
 
 .atalhos { margin: 1.5rem auto 0; }
 .atalhos ul { list-style: none; margin: 0; padding: 0 0 .5rem; display: flex; flex-wrap: nowrap; gap: .5rem; overflow-x: auto; }
@@ -167,23 +168,20 @@ html.alto-contraste .atalhos a { border-color: #fff; }
 }
 
 /* cores dos assuntos (paleta da JT em tons suaves) */
-[data-cor="azul"]    { --tom: #E4EFF7; --forte: #0067A0; --tinta: #01426A; }
-[data-cor="verde"]   { --tom: #E0F3EC; --forte: #007B5F; --tinta: #00573F; }
-[data-cor="amarelo"] { --tom: #FFF3C2; --forte: #FFCD00; --tinta: #6B5300; }
+/* um só tom para todos os assuntos: a paleta não serve para diferenciar categorias */
+[data-cor] { --tom: var(--fundo-suave); --forte: var(--azul); --tinta: var(--azul-escuro); }
 html.alto-contraste [data-cor] { --tom: #111; --forte: #FFDD33; --tinta: #fff; }
 
 .temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .75rem; list-style: none; margin: 0; padding: 0; }
 .tema a {
-  display: block; height: 100%; padding: 1.1rem 1.25rem 1.1rem; text-decoration: none; color: var(--texto);
-  background: var(--tom); border: 1px solid transparent; border-radius: var(--raio);
-  transition: transform .12s ease, box-shadow .12s ease;
+  display: block; height: 100%; padding: 1rem 1.25rem; text-decoration: none; color: var(--texto);
+  background: var(--fundo); border: 1px solid var(--linha); border-radius: var(--raio);
 }
-.tema a:hover { box-shadow: 0 3px 12px rgba(1, 66, 106, .15); transform: translateY(-2px); }
+.tema a:hover { background: var(--fundo-suave); border-color: var(--azul); }
 html.alto-contraste .tema a { border-color: #fff; }
 .tema__nome { display: block; font-weight: 700; font-size: 1.1rem; color: var(--tinta); line-height: 1.3; }
 .tema__desc { display: block; margin-top: .25rem; color: var(--texto); font-size: .95rem; line-height: 1.45; }
 .tema__qtd { display: block; margin-top: .6rem; font-size: .9rem; font-weight: 700; color: var(--tinta); }
-@media (prefers-reduced-motion: reduce) { .tema a:hover { transform: none; } }
 
 /* mais acessados / em destaque */
 .destaques { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .75rem; counter-reset: rank; }
