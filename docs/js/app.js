@@ -236,7 +236,7 @@
       ])
     ]));
 
-    /* mais acessados (ou em destaque, enquanto não há dados de acesso) */
+    /* mais acessados (seleção editorial enquanto não há dados de acesso) */
     var dest = D.destaques;
     if (dest && dest.ids.length) {
       var ol = el("ol", { class: "destaques" });
@@ -256,7 +256,7 @@
       });
       var nota = dest.medido
         ? (dest.periodo ? "Período: " + dest.periodo + (dest.fonte ? ". Fonte: " + dest.fonte + "." : "") : "")
-        : "Seleção provisória: o ranking real aparece quando houver dados de acesso.";
+        : "";
       main.appendChild(el("section", { class: "secao", "aria-labelledby": "h-dest" }, [
         el("div", { class: "container" }, [
           el("h2", { id: "h-dest", text: dest.titulo }),

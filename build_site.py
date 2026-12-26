@@ -91,7 +91,7 @@ DESTAQUES_MAX = 6
 
 def carregar_destaques(ids):
     """Lê data/mais_acessados.json. Com número de acessos, o bloco mostra o período e a fonte
-    e é ordenado por acessos. Sem números, é uma seleção provisória (o site avisa isso na tela)."""
+    e é ordenado por acessos. Sem números, é uma seleção editorial, exibida sem nota."""
     dados = json.loads(DESTAQUES_ARQUIVO.read_text(encoding="utf-8"))
     itens = dados.get("itens", [])
     for it in itens:
