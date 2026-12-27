@@ -86,7 +86,7 @@ ATALHOS = [
 ]
 
 DESTAQUES_ARQUIVO = RAIZ / "data" / "mais_acessados.json"
-DESTAQUES_MAX = 6
+DESTAQUES_MAX = 3
 
 
 def carregar_destaques(ids):

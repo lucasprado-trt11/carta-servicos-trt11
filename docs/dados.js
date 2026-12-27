@@ -168,10 +168,7 @@ window.CARTA = {
   "ids": [
    "registrar-manifestacao-na-ouvidoria",
    "consultar-as-audiencias-agendadas-1-grau",
-   "acessar-o-pje-csc",
-   "consultar-os-julgamentos-agendados",
-   "balcao-virtual-csc",
-   "pedir-acesso-a-informacao"
+   "acessar-o-pje-csc"
   ]
  },
  "servicos": [

@@ -48,6 +48,18 @@
   </div>
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
   <script>new window.VLibras.Widget("https://vlibras.gov.br/app");</script>
+  <script>
+    // No celular, o botão do VLibras cobre o conteúdo no meio da tela: descer para o canto.
+    // O widget fica num shadow DOM, que o estilo.css não alcança.
+    (function ajustar(tentativas) {
+      var raiz = document.getElementById("vlibras-access-wrapper");
+      if (raiz && raiz.shadowRoot) {
+        var st = document.createElement("style");
+        st.textContent = "@media (max-width: 640px) { #vlibras-access { top: auto !important; bottom: 12px !important; transform: none !important; } }";
+        raiz.shadowRoot.appendChild(st);
+      } else if (tentativas > 0) setTimeout(function () { ajustar(tentativas - 1); }, 500);
+    })(40);
+  </script>
 
   <script src="config.js"></script>
   <script src="dados.js"></script>

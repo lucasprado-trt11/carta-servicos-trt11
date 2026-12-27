@@ -175,7 +175,7 @@
   }
 
   function formBusca(valor, id) {
-    var input = el("input", { type: "search", id: id, name: "q", autocomplete: "off", placeholder: "Ex.: audiência, ouvidoria, acessar o PJe", enterkeyhint: "search" });
+    var input = el("input", { type: "search", id: id, name: "q", autocomplete: "off", placeholder: window.matchMedia("(max-width: 480px)").matches ? "Ex.: audiência, PJe" : "Ex.: audiência, ouvidoria, acessar o PJe", enterkeyhint: "search" });
     input.value = valor || "";
     var enviar = el("button", { type: "submit", class: "busca__enviar", "aria-label": "Buscar" });
     enviar.appendChild(icone("M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"));
@@ -261,7 +261,7 @@
       var nota = dest.medido
         ? (dest.periodo ? "Período: " + dest.periodo + (dest.fonte ? ". Fonte: " + dest.fonte + "." : "") : "")
         : "";
-      main.appendChild(el("section", { class: "secao", "aria-labelledby": "h-dest" }, [
+      main.appendChild(el("section", { class: "secao secao--destaques", "aria-labelledby": "h-dest" }, [
         el("div", { class: "container" }, [
           el("h2", { id: "h-dest", text: dest.titulo }),
           ol,
