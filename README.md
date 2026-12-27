@@ -110,3 +110,9 @@ continua na página, em "Texto completo da Carta de Serviços".
 - **Revisão pela unidade:** preencha `revisado_por` e `revisado_em` (AAAA-MM-DD) no serviço. Enquanto estiver vazio, a página
   avisa que o texto ainda não foi revisado pela unidade responsável.
 - Depois de editar: `python3 build_site.py`, `git commit` e `git push`.
+
+## Página inicial (dados e ícones)
+- "Carta de Serviços em números" (fim da página): total de serviços, categorias e data da conferência vêm dos dados.
+  O número de acessos só aparece com o GoatCounter ligado em `docs/config.js` e a opção de contagem pública marcada.
+- Ícones das categorias: os do portal do TRT11, em `docs/img/icones/<id da categoria>.png`.
+- "Mais acessados" mostra 3 serviços.

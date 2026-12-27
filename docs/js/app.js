@@ -288,6 +288,29 @@
     main.appendChild(el("section", { class: "secao", "aria-labelledby": "h-todos", style: "padding-top:0" }, [
       el("div", { class: "container" }, [el("h2", { id: "h-todos", text: "Todos os serviços (" + D.servicos.length + ")" }), todos])
     ]));
+
+    main.appendChild(secaoDados());
+  }
+
+  /* números do fim da página. Só entra número verdadeiro: o de acessos aparece quando o
+     contador está ligado em config.js e responde. */
+  function secaoDados() {
+    function dado(valor, rotulo) { return el("li", { class: "dado" }, [el("span", { class: "dado__valor", text: valor }), el("span", { class: "dado__rotulo", text: rotulo })]); }
+    var lista = el("ul", { class: "dados__lista" }, [
+      dado(String(D.servicos.length), "serviços disponíveis"),
+      dado(String(D.temas.length), "categorias"),
+      dado(dataBr(D.meta.coletado_em), "última conferência no portal")
+    ]);
+    var codigo = (window.CARTA_CONFIG || {}).contador;
+    if (codigo) {
+      fetch("https://" + codigo + ".goatcounter.com/counter/TOTAL.json")
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (r) { lista.prepend(dado(r.count, "acessos ao site")); })
+        .catch(function () { /* contador fora do ar: a seção fica sem esse número */ });
+    }
+    return el("section", { class: "dados", "aria-labelledby": "h-dados" }, [
+      el("div", { class: "container" }, [el("h2", { id: "h-dados", text: "Carta de Serviços em números" }), lista])
+    ]);
   }
 
   function telaBusca(q) {

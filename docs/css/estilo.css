@@ -203,6 +203,15 @@ html.alto-contraste .destaque a { border-color: #fff; }
 .secao--destaques { background: var(--fundo-suave); border-block: 1px solid var(--linha); padding-block: 1.5rem 1.75rem; margin-bottom: 2rem; }
 .secao--destaques h2 { margin-top: 0; }
 
+/* dados no fim da página inicial: azul e branco invertidos */
+.dados { background: var(--azul-escuro); color: #fff; padding: 2rem 0 2.25rem; }
+.dados h2 { margin: 0 0 1.25rem; font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.9rem; text-transform: uppercase; letter-spacing: .02em; }
+.dados__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; }
+.dado__valor { display: block; font-family: var(--fonte-titulo); font-size: 3rem; line-height: 1.1; }
+.dado__rotulo { display: block; font-size: 1rem; }
+main:has(> .dados) + .rodape { margin-top: 0; }
+html.alto-contraste .dados { background: #000; border-block: 1px solid #fff; }
+
 /* etiqueta de assunto */
 .etiqueta { display: inline-flex; align-items: center; gap: .4rem; padding: .1rem .7rem .1rem .5rem; border-radius: 999px; background: var(--tom); color: var(--tinta); font-size: .85rem; font-weight: 700; }
 html.alto-contraste .etiqueta { border: 1px solid #fff; }
